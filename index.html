@@ -56,11 +56,11 @@
           <a class="btn" id="saveVideo" href="#" download>Save video copy</a>
           <label for="videoQuality" class="small">Video resolution</label>
           <select id="videoQuality" style="display:inline-block;padding:11px;border-radius:10px;background:#0b1525;color:var(--text);border:1px solid var(--line)">
-            <option value="360">360p</option><option value="480">480p</option><option value="720" selected>HD 720p</option><option value="1080">Full HD 1080p</option>
+            <option value="320">320p</option><option value="480">480p</option><option value="720" selected>HD 720p</option><option value="1080">Full HD 1080p</option><option value="1440">2K (1440p)</option>
           </select>
           <button class="btn secondary" id="convertVideoBtn" type="button">Convert Video</button>
           <a class="btn" id="saveConvertedVideo" hidden download="converted-video.mp4">Download Converted Video</a>
-          <p class="hint">Output is limited by the original video quality. Choosing 1080p cannot add detail to a low-resolution source; conversion may take time on phones.</p>
+          <p class="hint">Output is limited by the original video quality. Choosing 1080p or 2K cannot add detail to a low-resolution source; 2K means 1440p output. Conversion may take time on phones.</p>
         </div>
         <p class="status" id="videoStatus" role="status" aria-live="polite">Choose a video to preview it.</p>
       </section>
