@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Free browser-based video tools for videos and audio you own or are authorized to use. Convert your own video to MP3 locally.">
+  <meta name="theme-color" content="#101827">
+  <title>VideoTools Hub — Video & MP3 Tools</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#26364e;--text:#f3f6fb;--muted:#aab8cc;--accent:#73e0bd;--accent2:#9bc5ff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#203454 0,transparent 55%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    .wrap{width:min(960px,92%);margin:auto}.top{padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800;letter-spacing:.2px}.brand span{color:var(--accent)}.tag{font-size:12px;color:var(--accent);border:1px solid #356b62;border-radius:999px;padding:5px 10px}
+    header{text-align:center;padding:48px 0 24px}h1{font-size:clamp(34px,7vw,58px);line-height:1.06;margin:0 0 16px;letter-spacing:-1.8px}h1 em{font-style:normal;color:var(--accent)}.lead{color:var(--muted);max-width:650px;margin:0 auto}
+    .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:22px 0 28px}.choice{display:block;text-decoration:none;color:var(--text);background:linear-gradient(145deg,#17253a,#111b2c);border:1px solid var(--line);border-radius:18px;padding:22px;transition:border-color .2s,transform .2s}.choice:hover{border-color:var(--accent);transform:translateY(-2px)}.choice .ico{font-size:30px}.choice b{display:block;font-size:19px;margin:7px 0}.choice p{color:var(--muted);font-size:14px;margin:0}
+    .panel{background:linear-gradient(145deg,#17253a,#111b2c);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,30px);margin:22px auto;box-shadow:0 18px 55px #0004;scroll-margin-top:16px}
+    .drop{border:1.5px dashed #55718f;border-radius:16px;padding:25px 16px;text-align:center;background:#0b1525}.drop strong{display:block;font-size:19px;margin:7px 0}.drop p{color:var(--muted);font-size:14px;margin:5px 0 15px}
+    input[type=file]{max-width:100%;color:var(--muted)}.hint{font-size:12px;color:var(--muted);margin-top:12px}.result{display:none;margin-top:20px}.result video{width:100%;max-height:360px;background:#05080d;border-radius:12px}.details{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.pill{background:#0b1525;border:1px solid var(--line);padding:7px 11px;border-radius:999px;font-size:13px;color:var(--muted)}
+    h2{font-size:23px;margin:0 0 12px}.small{color:var(--muted);font-size:14px;margin:0}.btn{display:inline-block;border:0;border-radius:11px;padding:12px 17px;background:var(--accent);color:#092018;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;margin:12px 8px 0 0}.btn:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#243750;color:var(--text);border:1px solid #45617e}.notice{border-left:3px solid var(--accent);padding:12px 15px;background:#10251f;border-radius:8px;color:#c8e9df;font-size:14px}.status{margin-top:14px;color:var(--muted);font-size:14px;min-height:22px}.progress{width:100%;height:9px;margin-top:12px;accent-color:var(--accent)}footer{color:var(--muted);font-size:13px;padding:25px 0 40px;text-align:center}a{color:var(--accent2)}
+    @media(max-width:560px){header{padding:34px 0 16px}.top{padding:16px 0}.panel{border-radius:17px}.choice{padding:18px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top"><div class="brand">VideoTools <span>Hub</span></div><div class="tag">FREE TOOLS</div></nav>
+    <header>
+      <h1>Video & Audio<br><em>Tools in one place</em></h1>
+      <p class="lead">Choose a tool below. Your selected media stays on your device while it is processed in your browser.</p>
+    </header>
+    <main>
+      <nav class="choices" aria-label="Choose a tool">
+        <a class="choice" href="#video-tool"><span class="ico" aria-hidden="true">🎬</span><b>Video Preview & Save</b><p>Open a video from your device, preview it and save a copy.</p></a>
+        <a class="choice" href="#link-tool"><span class="ico" aria-hidden="true">🔗</span><b>Paste Video Link</b><p>Load a direct video-file link you are allowed to use, then save it or convert it to MP3.</p></a>
+        <a class="choice" href="#mp3-tool"><span class="ico" aria-hidden="true">🎵</span><b>Video to MP3</b><p>Extract audio from your own video and save it as an MP3 file.</p></a>
+      </nav>
+
+
+      <section class="panel" id="video-tool" aria-labelledby="video-title">
+        <h2 id="video-title">🎬 Video Preview & Save</h2>
+        <div class="drop">
+          <strong>Choose a video from your phone or computer</strong>
+          <p>Pick a video file stored on your device.</p>
+          <input id="videoFile" type="file" accept="video/*" aria-label="Choose a video file">
+          <div class="hint">The file is opened locally in your browser; it is not uploaded by this page.</div>
+        </div>
+        <div class="result" id="videoResult">
+          <video id="player" controls playsinline></video>
+          <div class="details" id="videoDetails"></div>
+          <a class="btn" id="saveVideo" href="#" download>Save video copy</a>
+        </div>
+        <p class="status" id="videoStatus" role="status" aria-live="polite">Choose a video to preview it.</p>
+      </section>
+
+      <section class="panel" id="link-tool" aria-labelledby="link-title">
+        <h2 id="link-title">🔗 Paste a direct video link</h2>
+        <p class="small" style="margin-bottom:12px">Use a direct link to a video file you own or are authorized to download (for example, an MP4 URL). Social-media page links are not supported.</p>
+        <input id="mediaUrl" type="url" placeholder="https://example.com/my-video.mp4" aria-label="Direct video file URL" style="width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#0b1525;color:var(--text)">
+        <button class="btn" id="loadLinkBtn" type="button">Load video link</button>
+        <p class="status" id="linkStatus" role="status" aria-live="polite">Paste a direct media-file URL. The source server must allow browser access (CORS).</p>
+      </section>
+
+      <section class="panel" id="mp3-tool" aria-labelledby="mp3-title">
+        <h2 id="mp3-title">🎵 Convert Video to MP3</h2>
+        <p class="small" style="margin-bottom:15px">Select a video you own or have permission to edit. Audio extraction runs on your device. The first conversion downloads the conversion engine, so it may take a little while and use mobile data.</p>
+        <div class="drop">
+          <strong>Select your video file</strong>
+          <p>MP4, MOV, WebM and other browser-readable video files.</p>
+          <input id="audioVideoFile" type="file" accept="video/*" aria-label="Choose a video to convert to MP3">
+          <div class="hint">For best results on a phone, start with a short video and keep this page open.</div>
+        </div>
+        <button class="btn" id="convertBtn" type="button" disabled>Convert to MP3</button>
+        <progress class="progress" id="progress" value="0" max="100" hidden></progress>
+        <p class="status" id="mp3Status" role="status" aria-live="polite">Choose a video to enable MP3 conversion.</p>
+        <a class="btn" id="saveMp3" hidden download="audio.mp3">Download MP3</a>
+      </section>
+
+      <section class="panel">
+        <h2>Respect creators and privacy</h2>
+        <div class="notice">Use these tools only for videos and audio you own or have permission to download, copy or convert. This site does not download or fetch videos from YouTube, Instagram or Facebook.</div>
+        <p class="small" style="margin-top:13px">Your chosen media is processed in your browser and is not sent to our server by these tools. The MP3 conversion engine is loaded from a public CDN when you start converting.</p>
+      </section>
+    </main>
+    <footer>© <span id="year"></span> VideoTools Hub · <a href="#">Back to top</a></footer>
+  </div>
+  <script type="module">
+    const $ = id => document.getElementById(id);
+    $('year').textContent = new Date().getFullYear();
+    let videoUrl = null, mp3Url = null, ffmpeg = null, ffmpegLoading = null, selectedVideo = null;
+    $('videoFile').addEventListener('change', () => {
+      const file = $('videoFile').files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith('video/')) { $('videoStatus').textContent = 'Please choose a video file.'; return; }
+      if (videoUrl) URL.revokeObjectURL(videoUrl);
+      videoUrl = URL.createObjectURL(file);
+      $('player').src = videoUrl;
+      $('videoResult').style.display = 'block';
+      $('videoDetails').replaceChildren();
+      const size = file.size < 1048576 ? (file.size / 1024).toFixed(1) + ' KB' : (file.size / 1048576).toFixed(2) + ' MB';
+      [file.name, size, file.type || 'Video file'].forEach(value => {
+        const span = document.createElement('span'); span.className = 'pill'; span.textContent = value; $('videoDetails').appendChild(span);
+      });
+      $('saveVideo').href = videoUrl;
+      $('saveVideo').download = file.name || 'video';
+      $('videoStatus').textContent = 'Video ready. Use “Save video copy” to save it to your device.';
+    });
+
+
+    $('loadUrlBtn').addEventListener('click', async () => {
+      const raw = $('mediaUrl').value.trim();
+      if (!raw) { $('linkStatus').textContent = 'Paste a direct video-file URL first.'; return; }
+      let url;
+      try { url = new URL(raw); } catch { $('linkStatus').textContent = 'Please enter a valid URL.'; return; }
+      if (url.protocol !== 'https:' && url.protocol !== 'http:') { $('linkStatus').textContent = 'Only http/https links are supported.'; return; }
+      $('loadUrlBtn').disabled = true;
+      $('linkStatus').textContent = 'Trying to load the direct video file…';
+      try {
+        const response = await fetch(url.href, { mode: 'cors' });
+        if (!response.ok) throw new Error('The host did not return a video file.');
+        const blob = await response.blob();
+        if (!blob.type.startsWith('video/')) throw new Error('That link did not return a recognizable video file. Paste a direct .mp4 or .webm file URL.');
+        const nameFromUrl = decodeURIComponent(url.pathname.split('/').pop() || 'linked-video.mp4');
+        const file = new File([blob], nameFromUrl, { type: blob.type });
+        const videoTransfer = new DataTransfer(); videoTransfer.items.add(file);
+        $('videoFile').files = videoTransfer.files;
+        $('videoFile').dispatchEvent(new Event('change'));
+        const audioTransfer = new DataTransfer(); audioTransfer.items.add(file);
+        $('audioVideoFile').files = audioTransfer.files;
+        $('audioVideoFile').dispatchEvent(new Event('change'));
+        $('linkStatus').textContent = 'Video loaded. You can preview/save it above or convert it to MP3 below.';
+      } catch (error) {
+        $('linkStatus').textContent = 'Could not load this link. Use a direct video-file URL from a host that allows browser access (CORS), or choose the file from your device. YouTube, Facebook and Instagram page links are not direct media files.';
+      } finally { $('loadUrlBtn').disabled = false; }
+    });
+
+$('audioVideoFile').addEventListener('change', () => {
+      const file = $('audioVideoFile').files?.[0];
+      selectedVideo = file && file.type.startsWith('video/') ? file : null;
+      $('convertBtn').disabled = !selectedVideo;
+      $('mp3Status').textContent = file ? (file.type.startsWith('video/') ? 'Ready to convert: ' + file.name : 'Please choose a valid video file.') : 'Choose a video to enable MP3 conversion.';
+      $('saveMp3').hidden = true;
+      if (mp3Url) { URL.revokeObjectURL(mp3Url); mp3Url = null; }
+    });
+
+    $('loadLinkBtn').addEventListener('click', async () => {
+      const raw = $('mediaUrl').value.trim();
+      let url;
+      try { url = new URL(raw); } catch { $('linkStatus').textContent = 'Please enter a valid direct video-file URL.'; return; }
+      if (url.protocol !== 'https:' && url.protocol !== 'http:') { $('linkStatus').textContent = 'Only HTTP or HTTPS links are supported.'; return; }
+      $('loadLinkBtn').disabled = true;
+      $('linkStatus').textContent = 'Loading the media file…';
+      try {
+        const response = await fetch(url.href, { mode: 'cors' });
+        if (!response.ok) throw new Error('The source did not provide the file.');
+        const type = (response.headers.get('content-type') || '').split(';')[0].trim();
+        if (!type.startsWith('video/')) throw new Error('This is not a direct video-file URL. Use an MP4 or another video file link.');
+        const blob = await response.blob();
+        if (blob.size > 150 * 1024 * 1024) throw new Error('The file is larger than the 150 MB starter limit.');
+        const name = decodeURIComponent(url.pathname.split('/').pop() || 'linked-video.mp4');
+        selectedVideo = new File([blob], name, { type: type || 'video/mp4' });
+        $('convertBtn').disabled = false;
+        $('mp3Status').textContent = 'Video link loaded: ' + name + '. You can now convert it to MP3.';
+        if (videoUrl) URL.revokeObjectURL(videoUrl);
+        videoUrl = URL.createObjectURL(blob);
+        $('player').src = videoUrl;
+        $('videoResult').style.display = 'block';
+        $('videoDetails').textContent = name;
+        $('saveVideo').href = videoUrl;
+        $('saveVideo').download = name;
+        $('videoStatus').textContent = 'Linked video ready to save.';
+        $('linkStatus').textContent = 'Video loaded successfully. You can save it or convert it to MP3 below.';
+      } catch (err) {
+        $('linkStatus').textContent = err.message || 'Could not load this link. The host may block browser access (CORS), or the URL may be a platform page instead of a direct video file.';
+      } finally { $('loadLinkBtn').disabled = false; }
+    });
+
+    async function getFFmpeg() {
+      if (ffmpeg) return ffmpeg;
+      if (ffmpegLoading) return ffmpegLoading;
+      ffmpegLoading = (async () => {
+        $('mp3Status').textContent = 'Loading the audio converter for the first time… Please wait.';
+        const { FFmpeg } = await import('https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js');
+        const { toBlobURL } = await import('https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.2/dist/esm/index.js');
+        const instance = new FFmpeg();
+        instance.on('progress', ({ progress }) => {
+          $('progress').hidden = false;
+          $('progress').value = Math.max(0, Math.min(100, Math.round(progress * 100)));
+          $('mp3Status').textContent = 'Converting video to MP3… ' + $('progress').value + '%';
+        });
+        const base = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';
+        await instance.load({
+          coreURL: await toBlobURL(base + '/ffmpeg-core.js', 'text/javascript'),
+          wasmURL: await toBlobURL(base + '/ffmpeg-core.wasm', 'application/wasm')
+        });
+        ffmpeg = instance;
+        return instance;
+      })();
+      try { return await ffmpegLoading; } finally { ffmpegLoading = null; }
+    }
+
+    $('convertBtn').addEventListener('click', async () => {
+      const file = selectedVideo;
+      if (!file || !file.type.startsWith('video/')) return;
+      if (file.size > 150 * 1024 * 1024) {
+        $('mp3Status').textContent = 'This starter tool supports files up to 150 MB. Try a shorter or smaller video.';
+        return;
+      }
+      $('convertBtn').disabled = true;
+      $('saveMp3').hidden = true;
+      $('progress').hidden = false; $('progress').value = 0;
+      let inputName = 'input-video';
+      try {
+        const engine = await getFFmpeg();
+        const ext = (file.name.split('.').pop() || 'mp4').toLowerCase().replace(/[^a-z0-9]/g, '') || 'mp4';
+        inputName += '.' + ext;
+        await engine.writeFile(inputName, new Uint8Array(await file.arrayBuffer()));
+        $('mp3Status').textContent = 'Extracting audio… keep this page open.';
+        await engine.exec(['-i', inputName, '-vn', '-codec:a', 'libmp3lame', '-q:a', '2', 'output.mp3']);
+        const data = await engine.readFile('output.mp3');
+        const blob = new Blob([data], { type: 'audio/mpeg' });
+        if (mp3Url) URL.revokeObjectURL(mp3Url);
+        mp3Url = URL.createObjectURL(blob);
+        $('saveMp3').href = mp3Url;
+        $('saveMp3').download = (file.name.replace(/\.[^.]+$/, '') || 'audio') + '.mp3';
+        $('saveMp3').hidden = false;
+        $('mp3Status').textContent = 'Done! Your MP3 is ready. Tap “Download MP3”.';
+        await engine.deleteFile(inputName);
+        await engine.deleteFile('output.mp3');
+      } catch (error) {
+        console.error(error);
+        $('mp3Status').textContent = 'Conversion could not finish. Try a smaller MP4 video or a modern browser, and check your internet connection for the first-time converter download.';
+      } finally {
+        $('convertBtn').disabled = false;
+      }
+    });
+    window.addEventListener('beforeunload', () => {
+      if (videoUrl) URL.revokeObjectURL(videoUrl);
+      if (mp3Url) URL.revokeObjectURL(mp3Url);
+    });
+  </script>
+</body>
+</html>
