@@ -47,30 +47,24 @@
     </header>
     <main>
       <nav class="choices" aria-label="Choose a tool">
-        <a class="choice" href="#video-tool"><span class="ico" aria-hidden="true">🎬</span><b>Video Preview & Save</b><p>Open a video from your device, preview it and save a copy.</p></a>
-        <a class="choice" href="#link-tool"><span class="ico" aria-hidden="true">🔗</span><b>Paste Video Link</b><p>Load a direct video-file link you are allowed to use, then prepare a video download.</p></a>
-        <a class="choice" href="#mp3-tool"><span class="ico" aria-hidden="true">🎵</span><b>Video to MP3</b><p>Extract audio from your own video and save it as an MP3 file.</p></a>
+        <a class="choice" href="#link-tool"><span class="ico" aria-hidden="true">⬇️</span><b>Video Downloader</b><p>Paste a video link and download an available video file.</p></a>
+        <a class="choice" href="#video-tool"><span class="ico" aria-hidden="true">🎬</span><b>Video Preview & Save</b><p>Open a video from your device and save a copy.</p></a>
+        <a class="choice" href="#mp3-tool"><span class="ico" aria-hidden="true">🎵</span><b>Video to MP3</b><p>Extract audio from your own video.</p></a>
       </nav>
 
 
-      <section class="panel" id="social-tools" aria-labelledby="social-title">
-        <h2 id="social-title">📱 Facebook & Instagram videos</h2>
-        <p class="small" style="margin-bottom:12px">For videos from your own Facebook or Instagram account, request an export from Meta Accounts Center. When the files are ready, choose them in Video Preview & Save below.</p>
-        <a class="btn" href="https://accountscenter.facebook.com/info_and_permissions" target="_blank" rel="noopener noreferrer">Open Meta Accounts Center</a>
-        <div class="notice" style="margin-top:14px">In Accounts Center, open <b>Your information and permissions</b> → <b>Download your information</b>. Select the Facebook or Instagram profile and request the export. This does not download someone else’s post by URL.</div>
-      </section>
-
       <section class="panel" id="link-tool" aria-labelledby="link-title">
-        <h2 id="link-title">🔗 Paste a video link & download</h2>
-        <p class="small" style="margin-bottom:12px">Paste a direct MP4/WebM file link that you own or are allowed to download. Facebook and Instagram post-page links are handled through Meta’s official export option above.</p>
-        <input id="mediaUrl" type="url" placeholder="Paste direct video link here (https://…/video.mp4)" aria-label="Video file URL" style="width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#edf5ff;color:var(--text)">
-        <label for="linkVideoQuality" class="small">Video quality</label>
-        <select id="linkVideoQuality" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;background:#f8fbff;color:var(--text);border:1px solid var(--line)">
-          <option value="320">320p</option><option value="480">480p</option><option value="720" selected>HD 720p</option><option value="1080">Full HD 1080p</option><option value="1440">2K (1440p)</option>
-        </select>
-        <button class="btn" id="loadLinkBtn" type="button">Check link</button>
-        <button class="btn secondary" id="processLinkBtn" type="button" hidden>Prepare my download</button>
-        <p class="status" id="linkStatus" role="status" aria-live="polite">Step 1: paste your direct video-file link and tap Check link.</p>
+        <h2 id="link-title">Download Facebook & Instagram Videos</h2>
+        <p class="small" style="margin-bottom:14px">Paste a direct video file link that you own or have permission to download.</p>
+        <input id="mediaUrl" type="url" placeholder="Paste video link here…" aria-label="Video link" style="width:100%;padding:15px;border-radius:10px;border:1px solid var(--line);background:#edf5ff;color:var(--text)">
+        <button class="btn" id="downloadLinkBtn" type="button" style="width:100%;margin:12px 0 0">Download</button>
+        <div id="qualityOptions" hidden style="margin-top:16px">
+          <p class="small">Choose download quality:</p>
+          <button class="btn" id="highQualityBtn" type="button">High Quality</button>
+          <button class="btn secondary" id="normalQualityBtn" type="button">Normal Quality</button>
+        </div>
+        <p class="status" id="linkStatus" role="status" aria-live="polite">Paste a permitted direct video link and tap Download.</p>
+        <p class="hint">Facebook/Instagram post links need a permitted platform/API download service. This page does not bypass private posts, login checks or platform security.</p>
       </section>
 
       <section class="panel" id="video-tool" aria-labelledby="video-title">
@@ -183,53 +177,59 @@ $('audioVideoFile').addEventListener('change', () => {
       if (mp3Url) { URL.revokeObjectURL(mp3Url); mp3Url = null; }
     });
 
-    $('loadLinkBtn').addEventListener('click', async () => {
+    let linkedBlob = null, linkedName = 'video.mp4';
+    $('downloadLinkBtn').addEventListener('click', async () => {
       const raw = $('mediaUrl').value.trim();
       let url;
-      try { url = new URL(raw); } catch { $('linkStatus').textContent = 'Please enter a valid link starting with https://'; return; }
-      if (url.protocol !== 'https:' && url.protocol !== 'http:') { $('linkStatus').textContent = 'Only HTTP or HTTPS links are supported.'; return; }
+      try { url = new URL(raw); } catch { $('linkStatus').textContent = 'Please paste a valid https:// video link.'; return; }
+      if (!['https:', 'http:'].includes(url.protocol)) { $('linkStatus').textContent = 'Only HTTP/HTTPS links are supported.'; return; }
       const host = url.hostname.toLowerCase();
       if (/(^|\\.)youtube\\.com$|(^|\\.)youtu\\.be$|(^|\\.)instagram\\.com$|(^|\\.)facebook\\.com$|(^|\\.)fb\\.watch$/.test(host)) {
-        $('processLinkBtn').hidden = true;
-        $('linkStatus').textContent = 'Facebook and Instagram post links cannot be fetched directly here. For videos from your own account, use the Meta Accounts Center export option above, then open the saved video file here.';
+        $('qualityOptions').hidden = true;
+        $('linkStatus').textContent = 'This is a social-media post link. A permitted Facebook/Instagram API or backend service is required; this static site cannot fetch the post video directly.';
         return;
       }
-      $('loadLinkBtn').disabled = true;
-      $('linkStatus').textContent = 'Loading the media file…';
+      const btn = $('downloadLinkBtn'); btn.disabled = true; btn.textContent = 'Loading…';
+      $('linkStatus').textContent = 'Getting video file…';
       try {
-        const response = await fetch(url.href, { mode: 'cors' });
-        if (!response.ok) throw new Error('The source did not provide the file.');
+        const response = await fetch(url.href, {mode:'cors'});
+        if (!response.ok) throw new Error('The source did not provide the video file.');
         const type = (response.headers.get('content-type') || '').split(';')[0].trim();
-        const looksLikeVideo = /\\.(mp4|webm|mov|m4v|mkv|avi)(\\?|$)/i.test(url.pathname + url.search);
-        if (!type.startsWith('video/') && !(type === 'application/octet-stream' && looksLikeVideo)) throw new Error('This link did not return a direct video file. Use an MP4/WebM file URL, not a webpage.');
-        const blob = await response.blob();
-        if (blob.size > 150 * 1024 * 1024) throw new Error('The file is larger than the 150 MB starter limit.');
-        const name = decodeURIComponent(url.pathname.split('/').pop() || 'linked-video.mp4');
-        selectedVideo = new File([blob], name, { type: type || 'video/mp4' });
-        $('convertBtn').disabled = false;
-        $('mp3Status').textContent = 'Choose a separate video file below if you want to make an MP3.';
-        if (videoUrl) URL.revokeObjectURL(videoUrl);
-        videoUrl = URL.createObjectURL(blob);
-        $('player').src = videoUrl;
-        $('videoResult').style.display = 'block';
-        $('videoDetails').textContent = name;
-        $('saveVideo').href = videoUrl;
-        $('saveVideo').download = name;
-        $('videoStatus').textContent = 'Linked video ready to save.';
-        $('processLinkBtn').hidden = false;
-        $('linkStatus').textContent = 'Video link checked and loaded. Step 2: choose video quality above and tap Prepare my download.';
-      } catch (err) {
-        $('linkStatus').textContent = err.message || 'Could not load this link. The host may block browser access (CORS), or the URL may be a platform page instead of a direct video file.';
-      } finally { $('loadLinkBtn').disabled = false; }
+        if (!type.startsWith('video/')) throw new Error('This is not a direct video file link (MP4/WebM).');
+        linkedBlob = await response.blob();
+        if (linkedBlob.size > 150 * 1024 * 1024) throw new Error('Video is over the 150 MB limit.');
+        linkedName = decodeURIComponent(url.pathname.split('/').pop() || 'video.mp4');
+        selectedVideo = new File([linkedBlob], linkedName, {type:type || 'video/mp4'});
+        $('qualityOptions').hidden = false;
+        $('linkStatus').textContent = 'Video ready. Choose High Quality or Normal Quality.';
+      } catch (e) {
+        linkedBlob = null; $('qualityOptions').hidden = true;
+        $('linkStatus').textContent = e.message || 'Could not load this video. The host may block browser access.';
+      } finally { btn.disabled = false; btn.textContent = 'Download'; }
     });
-
-    $('processLinkBtn').addEventListener('click', () => {
-      if (!selectedVideo) { $('linkStatus').textContent = 'Check and load a direct video link first.'; return; }
-      $('videoQuality').value = $('linkVideoQuality').value;
-      $('video-tool').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    function downloadLinkedVideo(height) {
+      if (!linkedBlob) { $('linkStatus').textContent = 'Paste a direct video file link first.'; return; }
+      const sourceUrl = URL.createObjectURL(linkedBlob);
+      if (height === 'original') {
+        const a = document.createElement('a'); a.href = sourceUrl; a.download = linkedName; a.click();
+        setTimeout(() => URL.revokeObjectURL(sourceUrl), 30000);
+        $('linkStatus').textContent = 'Original video download started.';
+        return;
+      }
+      $('video-tool').scrollIntoView({behavior:'smooth',block:'start'});
+      $('videoQuality').value = height;
+      $('videoResult').style.display = 'block';
+      if (videoUrl) URL.revokeObjectURL(videoUrl);
+      videoUrl = sourceUrl;
+      $('player').src = videoUrl;
+      $('videoDetails').textContent = linkedName;
+      $('saveVideo').href = videoUrl; $('saveVideo').download = linkedName;
+      $('videoStatus').textContent = 'Preparing selected quality…';
       $('convertVideoBtn').click();
-      $('linkStatus').textContent = 'Video conversion started. Keep this page open; the Download Converted Video button will appear when ready.';
-    });
+      $('linkStatus').textContent = 'Quality conversion started. Download the converted file when it is ready below.';
+    }
+    $('highQualityBtn').addEventListener('click', () => downloadLinkedVideo('1080'));
+    $('normalQualityBtn').addEventListener('click', () => downloadLinkedVideo('480'));
 
     async function getFFmpeg() {
       if (ffmpeg) return ffmpeg;
