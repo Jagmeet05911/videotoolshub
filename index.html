@@ -54,6 +54,12 @@
           <video id="player" controls playsinline></video>
           <div class="details" id="videoDetails"></div>
           <a class="btn" id="saveVideo" href="#" download>Save video copy</a>
+          <label for="videoQuality" class="small">Video resolution</label>
+          <select id="videoQuality" style="display:inline-block;padding:11px;border-radius:10px;background:#0b1525;color:var(--text);border:1px solid var(--line)">
+            <option value="360">360p</option><option value="480">480p</option><option value="720" selected>HD 720p</option><option value="1080">Full HD 1080p</option>
+          </select>
+          <button class="btn secondary" id="convertVideoBtn" type="button">Convert & Download Video</button>
+          <p class="hint">Output is limited by the original video quality. Choosing 1080p cannot add detail to a low-resolution source; conversion may take time on phones.</p>
         </div>
         <p class="status" id="videoStatus" role="status" aria-live="polite">Choose a video to preview it.</p>
       </section>
@@ -180,6 +186,35 @@ $('audioVideoFile').addEventListener('change', () => {
       })();
       try { return await ffmpegLoading; } finally { ffmpegLoading = null; }
     }
+
+    $('convertVideoBtn').addEventListener('click', async () => {
+      const file = selectedVideo || $('videoFile').files?.[0];
+      if (!file || !file.type.startsWith('video/')) { $('videoStatus').textContent = 'Choose a video first.'; return; }
+      if (file.size > 150 * 1024 * 1024) { $('videoStatus').textContent = 'For this browser tool, choose a video under 150 MB.'; return; }
+      const btn = $('convertVideoBtn'); btn.disabled = true;
+      let inputName = 'video-input.mp4';
+      try {
+        const engine = await getFFmpeg();
+        const ext = (file.name.split('.').pop() || 'mp4').toLowerCase().replace(/[^a-z0-9]/g, '') || 'mp4';
+        inputName = 'video-input.' + ext;
+        await engine.writeFile(inputName, new Uint8Array(await file.arrayBuffer()));
+        const height = $('videoQuality').value;
+        $('videoStatus').textContent = 'Converting video to ' + height + 'p… keep this page open.';
+        await engine.exec(['-i', inputName, '-vf', 'scale=-2:' + height, '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '23', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', 'output-video.mp4']);
+        const data = await engine.readFile('output-video.mp4');
+        const blob = new Blob([data], {type:'video/mp4'});
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a'); link.href = url;
+        link.download = (file.name.replace(/\.[^.]+$/, '') || 'video') + '-' + height + 'p.mp4';
+        document.body.appendChild(link); link.click(); link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+        $('videoStatus').textContent = 'Converted video download started. Source resolution limits the final detail.';
+        await engine.deleteFile(inputName); await engine.deleteFile('output-video.mp4');
+      } catch (error) {
+        console.error(error);
+        $('videoStatus').textContent = 'Video conversion failed. Try a smaller MP4 and keep the page open while it processes.';
+      } finally { btn.disabled = false; }
+    });
 
     $('convertBtn').addEventListener('click', async () => {
       const file = selectedVideo;
