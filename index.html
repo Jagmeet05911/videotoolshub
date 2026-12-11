@@ -87,10 +87,11 @@
       </section>
 
 
+      <section class="panel" id="how-to">
         <h2>How to use VideoTools Hub</h2>
-        <ol><li>Copy a public Facebook or Instagram video link.</li><li>Paste it into the box above.</li><li>The preview will appear below if the post allows embedding.</li></ol>
+        <ol><li>Copy a public Facebook or Instagram video link.</li><li>Paste it into the box above.</li><li>The preview will appear below if the post allows embedding.</li><li>Choose a download option when the source provides a downloadable video file.</li></ol>
       </section>
-      <section class="panel" id="how-to">\n        <h2>How to use VideoTools Hub</h2>\n        <ol><li>Copy a public Facebook or Instagram video link.</li><li>Paste it into the box above.</li><li>The preview will appear below if the post allows embedding.</li></ol>\n      </section>\n      <section class="panel" id="faq">
+      <section class="panel" id="faq">
         <h2>Frequently Asked Questions</h2>
         <h3>Why is the preview not showing?</h3><p class="small">The post may be private or its owner may have disabled embedding. Try a public video link.</p>
       </section>
@@ -172,7 +173,7 @@
     }
 
 
-    function explainDownloadLimit() {
+    function explainDownloadLimit(quality) {
       const raw = input.value.trim();
       const status = document.getElementById('downloadStatus');
       if (!raw) { status.textContent = 'Please paste a video link first.'; return; }
@@ -180,13 +181,26 @@
       try { url = new URL(raw); } catch { status.textContent = 'Please paste a valid video link.'; return; }
       const host = url.hostname.toLowerCase();
       const social = /(^|\\.)facebook\\.com$|(^|\\.)fb\\.watch$|(^|\\.)instagram\\.com$/.test(host);
-      status.textContent = social
-        ? 'To download this Facebook/Instagram video, an authorized download service is required. Preview alone does not provide the video file.'
-        : 'This link may preview, but separate High and Normal quality files must be provided by the video source or an authorized download service.';
+      if (social) {
+        status.textContent = 'Facebook/Instagram preview does not provide the video file. An authorized download service is needed for this link.';
+        return;
+      }
+      if (/\\.(mp4|webm)(?:$|\\?)/i.test(url.href)) {
+        const a = document.createElement('a');
+        a.href = url.href;
+        a.download = 'video-' + quality + (url.pathname.toLowerCase().endsWith('.webm') ? '.webm' : '.mp4');
+        a.rel = 'noopener';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        status.textContent = 'Download requested. The source may open the video instead if it does not allow direct downloads.';
+        return;
+      }
+      status.textContent = 'This link is not a direct video file. Separate High and Normal quality files must be provided by the source or an authorized service.';
     }
 
-    document.getElementById('highQualityBtn').addEventListener('click', explainDownloadLimit);
-    document.getElementById('normalQualityBtn').addEventListener('click', explainDownloadLimit);
+    document.getElementById('highQualityBtn').addEventListener('click', () => explainDownloadLimit('high'));
+    document.getElementById('normalQualityBtn').addEventListener('click', () => explainDownloadLimit('normal'));
     input.addEventListener('input', updateLinkPreview);
     input.addEventListener('paste', () => setTimeout(updateLinkPreview, 0));
   </script>
