@@ -58,74 +58,41 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <div class="wrap">
-    <nav class="top"><div class="brand">VideoTools <span>Hub</span></div><div class="mainmenu"><a href="#link-tool">Downloader</a><a href="#how-to">How to use</a><a href="#faq">FAQ</a></div><div class="tag">FREE VIDEO TOOLS</div></nav>
+    <nav class="top"><div class="brand">VideoTools <span>Hub</span></div><div class="mainmenu"><a href="#link-tool">Preview</a><a href="#how-to">How to use</a><a href="#faq">FAQ</a></div><div class="tag">FREE VIDEO TOOLS</div></nav>
     <header>
       <h1>Facebook Video <em>Downloader</em></h1>
-      <p class="lead">Download Facebook videos online. Paste a video link below to check whether a direct, permitted video file is available.</p>
+      <p class="lead">Paste a public Facebook or Instagram video link below to see its preview.</p>
     </header>
     <main>
-      <nav class="choices" aria-label="Choose a tool">
-        <a class="choice" href="#link-tool"><span class="ico" aria-hidden="true">⬇️</span><b>Video Downloader</b><p>Paste a video link and download an available video file.</p></a>
-        <a class="choice" href="#video-tool"><span class="ico" aria-hidden="true">🎬</span><b>Video Preview & Save</b><p>Open a video from your device and save a copy.</p></a>
-</nav>
+
 
 
       <section class="panel" id="link-tool" aria-labelledby="link-title">
-        <h2 id="link-title">Download Facebook Videos</h2>
-        <p class="small" style="margin-bottom:14px">Enter Facebook video URL</p>
-        <input id="mediaUrl" type="url" placeholder="Paste Facebook video link here…" aria-label="Facebook video link" style="width:100%;padding:15px;border-radius:10px;border:1px solid var(--line);background:#edf5ff;color:var(--text)">
-        <button class="btn" id="downloadLinkBtn" type="button" style="width:100%;margin:12px 0 0">Download</button>
+        <h2 id="link-title">Video Link Preview</h2>
+        <p class="small" style="margin-bottom:14px">Copy and paste a Facebook or Instagram video link</p>
+        <input id="mediaUrl" type="url" placeholder="Paste video link here…" aria-label="Video link" style="width:100%;padding:15px;border-radius:10px;border:1px solid var(--line);background:#edf5ff;color:var(--text)">
+
         <div id="linkPreview" hidden style="margin-top:18px;text-align:left">
           <h3 style="font-size:18px;margin:0 0 10px">Video Preview</h3>
           <div id="previewFrame" style="width:100%;aspect-ratio:16/9;background:#101827;border-radius:10px;overflow:hidden;display:grid;place-items:center"></div>
           <p class="hint" id="previewHint">Preview appears when the link supports embedding.</p>
         </div>
-        <div id="qualityOptions" hidden style="margin-top:16px">
-          <p class="small">Choose download quality:</p>
-          <button class="btn" id="highQualityBtn" type="button">High Quality</button>
-          <button class="btn secondary" id="normalQualityBtn" type="button">Normal Quality</button>
-        </div>
-        <p class="status" id="linkStatus" role="status" aria-live="polite">Paste a video link and tap Download.</p>
-        <p class="hint">Facebook/Instagram post links need a permitted platform/API download service. This page does not bypass private posts, login checks or platform security.</p>
+
+        <p class="hint">Paste a public Facebook or Instagram video link. Preview appears below when the post allows embedding.</p>
       </section>
 
-      <section class="panel" id="video-tool" aria-labelledby="video-title">
-        <h2 id="video-title">🎬 Video Preview & Save</h2>
-        <div class="drop">
-          <strong>Choose a video from your phone or computer</strong>
-          <p>Pick a video file stored on your device.</p>
-          <input id="videoFile" type="file" accept="video/*" aria-label="Choose a video file">
-          <div class="hint">The file is opened locally in your browser; it is not uploaded by this page.</div>
-        </div>
-        <div class="result" id="videoResult">
-          <video id="player" controls playsinline></video>
-          <div class="details" id="videoDetails"></div>
-          <a class="btn" id="saveVideo" href="#" download>Download Original Video</a>
-          <label for="videoQuality" class="small">Video resolution</label>
-          <select id="videoQuality" style="display:inline-block;padding:11px;border-radius:10px;background:#f8fbff;color:var(--text);border:1px solid var(--line)">
-            <option value="320">320p</option><option value="480">480p</option><option value="720" selected>HD 720p</option><option value="1080">Full HD 1080p</option><option value="1440">2K (1440p)</option>
-          </select>
-          <button class="btn secondary" id="convertVideoBtn" type="button">Convert Video</button>
-          <a class="btn" id="saveConvertedVideo" hidden download="converted-video.mp4">Download Converted Video</a>
-          <p class="hint">Output is limited by the original video quality. Choosing 1080p or 2K cannot add detail to a low-resolution source; 2K means 1440p output. Conversion may take time on phones.</p>
-        </div>
-        <p class="status" id="videoStatus" role="status" aria-live="polite">Choose a video to preview it.</p>
-      </section>
 
-      <section class="panel" id="how-to">
         <h2>How to use VideoTools Hub</h2>
-        <ol><li>For your own Facebook or Instagram videos, request a copy in Meta Accounts Center.</li><li>When the export is ready, save the video file to your phone.</li><li>Choose that file in Video Preview & Save to preview or save a copy.</li></ol>
-        <p class="small">Direct MP4/WebM links can also be checked in the link tool. Social-media post URLs are not direct media-file links.</p>
+        <ol><li>Copy a public Facebook or Instagram video link.</li><li>Paste it into the box above.</li><li>The preview will appear below if the post allows embedding.</li></ol>
       </section>
       <section class="panel" id="faq">
         <h2>Frequently Asked Questions</h2>
-        <h3>Can I paste a Facebook or Instagram post link?</h3><p class="small">Not yet. Use Meta Accounts Center to export videos from your own account, then open the downloaded video file here.</p>
-        <h3>Are my files uploaded?</h3><p class="small">Files selected from your device are processed in your browser by these tools.</p>
+        <h3>Why is the preview not showing?</h3><p class="small">The post may be private or its owner may have disabled embedding. Try a public video link.</p>
       </section>
       <section class="panel">
         <h2>Respect creators and privacy</h2>
         <div class="notice">Use these tools only for videos and audio you own or have permission to download, copy or convert. Facebook and Instagram post URLs are not fetched by this site; use Meta’s official export option for your own account content.</div>
-        <p class="small" style="margin-top:13px">Your chosen media is processed in your browser and is not sent to our server by these tools. The MP3 conversion engine is loaded from a public CDN when you start converting.</p>
+        <p class="small" style="margin-top:13px">Only preview publicly embeddable videos and respect the creator’s privacy and permissions.</p>
       </section>
     </main>
     <div id="visitCounter" style="text-align:center;margin:12px auto 0;padding:12px 16px;border:1px solid #26364e;border-radius:12px;background:#121d30;color:#f3f6fb;font-weight:700;max-width:320px">👥 Total Visits: <span id="totalVisits">Loading…</span></div>
@@ -146,43 +113,26 @@
     </script>
     <footer>© <span id="year"></span> VideoTools Hub · <a href="#">Back to top</a></footer>
   </div>
-  <script type="module">
-    const $ = id => document.getElementById(id);
-    $('year').textContent = new Date().getFullYear();
-    let videoUrl = null, ffmpeg = null, ffmpegLoading = null, selectedVideo = null;
-    $('videoFile').addEventListener('change', () => {
-      const file = $('videoFile').files?.[0];
-      if (!file) return;
-      if (!file.type.startsWith('video/')) { $('videoStatus').textContent = 'Please choose a video file.'; return; }
-      if (videoUrl) URL.revokeObjectURL(videoUrl);
-      videoUrl = URL.createObjectURL(file);
-      $('player').src = videoUrl;
-      $('videoResult').style.display = 'block';
-      $('saveConvertedVideo').hidden = true;
-      if ($('saveConvertedVideo').dataset.objectUrl) { URL.revokeObjectURL($('saveConvertedVideo').dataset.objectUrl); delete $('saveConvertedVideo').dataset.objectUrl; }
-      $('videoDetails').replaceChildren();
-      const size = file.size < 1048576 ? (file.size / 1024).toFixed(1) + ' KB' : (file.size / 1048576).toFixed(2) + ' MB';
-      [file.name, size, file.type || 'Video file'].forEach(value => {
-        const span = document.createElement('span'); span.className = 'pill'; span.textContent = value; $('videoDetails').appendChild(span);
-      });
-      $('saveVideo').href = videoUrl;
-      $('saveVideo').download = file.name || 'video';
-      $('videoStatus').textContent = 'Video ready. Use “Save video copy” to save it to your device.';
-    });
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const input = document.getElementById('mediaUrl');
+    const preview = document.getElementById('linkPreview');
+    const frame = document.getElementById('previewFrame');
+    const hint = document.getElementById('previewHint');
 
-
-let linkedBlob = null, linkedName = 'video.mp4';
     function updateLinkPreview() {
-      const raw = $('mediaUrl').value.trim();
-      const wrap = $('linkPreview'), frame = $('previewFrame'), hint = $('previewHint');
+      const raw = input.value.trim();
       frame.replaceChildren();
-      if (!raw) { wrap.hidden = true; return; }
+      if (!raw) { preview.hidden = true; return; }
+
       let url;
-      try { url = new URL(raw); } catch { wrap.hidden = true; return; }
-      if (!['https:', 'http:'].includes(url.protocol)) { wrap.hidden = true; return; }
-      wrap.hidden = false;
+      try { url = new URL(raw); } catch { preview.hidden = true; return; }
+      if (!['https:', 'http:'].includes(url.protocol)) { preview.hidden = true; return; }
+
+      preview.hidden = false;
       const host = url.hostname.toLowerCase();
-      if (/(^|\.)facebook\.com$|(^|\.)fb\.watch$/.test(host)) {
+
+      if (/(^|\\.)facebook\\.com$|(^|\\.)fb\\.watch$/.test(host)) {
         const iframe = document.createElement('iframe');
         iframe.src = 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(url.href) + '&show_text=false';
         iframe.title = 'Facebook video preview';
@@ -190,146 +140,34 @@ let linkedBlob = null, linkedName = 'video.mp4';
         iframe.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
         iframe.allowFullscreen = true;
         frame.appendChild(iframe);
-        hint.textContent = 'Facebook preview works only when the video is public and embedding is enabled.';
-      } else if (/(^|\.)instagram\.com$/.test(host)) {
-        const path = url.pathname.match(/^\/(?:p|reel|tv)\/([^/]+)/);
-        if (path) {
-          const iframe = document.createElement('iframe');
-          iframe.src = 'https://www.instagram.com/' + (url.pathname.split('/')[1]) + '/' + path[1] + '/embed';
-          iframe.title = 'Instagram post preview';
-          iframe.style.cssText = 'width:100%;height:100%;border:0;background:#fff';
-          iframe.allowFullscreen = true;
-          frame.appendChild(iframe);
-          hint.textContent = 'Instagram preview depends on the post being public and embeddable.';
-        } else {
-          frame.textContent = 'Paste a public Instagram post or Reel link to preview.';
+        hint.textContent = 'Facebook preview works only for public videos with embedding enabled.';
+      } else if (/(^|\\.)instagram\\.com$/.test(host)) {
+        const match = url.pathname.match(/^\\/(?:p|reel|tv)\\/([^/]+)/);
+        if (!match) {
+          frame.textContent = 'Paste a public Instagram post or Reel link.';
           hint.textContent = 'Some Instagram links do not support embedding.';
+          return;
         }
+        const iframe = document.createElement('iframe');
+        iframe.src = 'https://www.instagram.com/' + url.pathname.split('/')[1] + '/' + match[1] + '/embed';
+        iframe.title = 'Instagram video preview';
+        iframe.style.cssText = 'width:100%;height:100%;border:0;background:#fff';
+        iframe.allowFullscreen = true;
+        frame.appendChild(iframe);
+        hint.textContent = 'Instagram preview works only when the post is public and embeddable.';
       } else {
         const video = document.createElement('video');
-        video.controls = true; video.playsInline = true; video.src = url.href;
+        video.controls = true;
+        video.playsInline = true;
+        video.src = url.href;
         video.style.cssText = 'width:100%;height:100%;object-fit:contain';
         frame.appendChild(video);
-        hint.textContent = 'Direct video links can be previewed here. Some hosts block browser playback.';
+        hint.textContent = 'Direct MP4/WebM links can preview here if the host allows playback.';
       }
     }
-    $('mediaUrl').addEventListener('input', updateLinkPreview);
-    $('mediaUrl').addEventListener('paste', () => setTimeout(updateLinkPreview, 0));
-    $('downloadLinkBtn').addEventListener('click', async () => {
-      const raw = $('mediaUrl').value.trim();
-      let url;
-      try { url = new URL(raw); } catch { $('linkStatus').textContent = 'Please paste a valid https:// video link.'; return; }
-      if (!['https:', 'http:'].includes(url.protocol)) { $('linkStatus').textContent = 'Only HTTP/HTTPS links are supported.'; return; }
-      const host = url.hostname.toLowerCase();
-      if (/(^|\\.)youtube\\.com$|(^|\\.)youtu\\.be$|(^|\\.)instagram\\.com$|(^|\\.)facebook\\.com$|(^|\\.)fb\\.watch$/.test(host)) {
-        $('qualityOptions').hidden = true;
-        $('linkStatus').textContent = 'This is a social-media post link. A permitted Facebook/Instagram API or backend service is required; this static site cannot fetch the post video directly.';
-        return;
-      }
-      const btn = $('downloadLinkBtn'); btn.disabled = true; btn.textContent = 'Loading…';
-      $('linkStatus').textContent = 'Getting video file…';
-      try {
-        const response = await fetch(url.href, {mode:'cors'});
-        if (!response.ok) throw new Error('The source did not provide the video file.');
-        const type = (response.headers.get('content-type') || '').split(';')[0].trim();
-        if (!type.startsWith('video/')) throw new Error('This is not a direct video file link (MP4/WebM).');
-        linkedBlob = await response.blob();
-        if (linkedBlob.size > 150 * 1024 * 1024) throw new Error('Video is over the 150 MB limit.');
-        linkedName = decodeURIComponent(url.pathname.split('/').pop() || 'video.mp4');
-        selectedVideo = new File([linkedBlob], linkedName, {type:type || 'video/mp4'});
-        $('qualityOptions').hidden = false;
-        $('linkStatus').textContent = 'Video ready. Choose High Quality or Normal Quality.';
-      } catch (e) {
-        linkedBlob = null; $('qualityOptions').hidden = true;
-        $('linkStatus').textContent = e.message || 'Could not load this video. The host may block browser access.';
-      } finally { btn.disabled = false; btn.textContent = 'Download'; }
-    });
-    function downloadLinkedVideo(height) {
-      if (!linkedBlob) { $('linkStatus').textContent = 'Paste a direct video file link first.'; return; }
-      const sourceUrl = URL.createObjectURL(linkedBlob);
-      if (height === 'original') {
-        const a = document.createElement('a'); a.href = sourceUrl; a.download = linkedName; a.click();
-        setTimeout(() => URL.revokeObjectURL(sourceUrl), 30000);
-        $('linkStatus').textContent = 'Original video download started.';
-        return;
-      }
-      $('video-tool').scrollIntoView({behavior:'smooth',block:'start'});
-      $('videoQuality').value = height;
-      $('videoResult').style.display = 'block';
-      if (videoUrl) URL.revokeObjectURL(videoUrl);
-      videoUrl = sourceUrl;
-      $('player').src = videoUrl;
-      $('videoDetails').textContent = linkedName;
-      $('saveVideo').href = videoUrl; $('saveVideo').download = linkedName;
-      $('videoStatus').textContent = 'Preparing selected quality…';
-      $('convertVideoBtn').click();
-      $('linkStatus').textContent = 'Quality conversion started. Download the converted file when it is ready below.';
-    }
-    $('highQualityBtn').addEventListener('click', () => downloadLinkedVideo('1080'));
-    $('normalQualityBtn').addEventListener('click', () => downloadLinkedVideo('480'));
 
-    async function getFFmpeg() {
-      if (ffmpeg) return ffmpeg;
-      if (ffmpegLoading) return ffmpegLoading;
-      ffmpegLoading = (async () => {
-        $('videoStatus').textContent = 'Loading video converter… Please wait.';
-        const { FFmpeg } = await import('https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js');
-        const { toBlobURL } = await import('https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.2/dist/esm/index.js');
-        const instance = new FFmpeg();
-        instance.on('progress', ({ progress }) => {
-          $('progress').hidden = false;
-          $('progress').value = Math.max(0, Math.min(100, Math.round(progress * 100)));
-          $('videoStatus').textContent = 'Converting video… ' + $('progress').value + '%';
-        });
-        const base = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';
-        await instance.load({
-          coreURL: await toBlobURL(base + '/ffmpeg-core.js', 'text/javascript'),
-          wasmURL: await toBlobURL(base + '/ffmpeg-core.wasm', 'application/wasm')
-        });
-        ffmpeg = instance;
-        return instance;
-      })();
-      try { return await ffmpegLoading; } finally { ffmpegLoading = null; }
-    }
-
-    $('convertVideoBtn').addEventListener('click', async () => {
-      const file = selectedVideo || $('videoFile').files?.[0];
-      if (!file || !file.type.startsWith('video/')) { $('videoStatus').textContent = 'Choose a video first.'; return; }
-      if (file.size > 150 * 1024 * 1024) { $('videoStatus').textContent = 'For this browser tool, choose a video under 150 MB.'; return; }
-      const btn = $('convertVideoBtn'); btn.disabled = true;
-      $('saveConvertedVideo').hidden = true;
-      if ($('saveConvertedVideo').dataset.objectUrl) { URL.revokeObjectURL($('saveConvertedVideo').dataset.objectUrl); delete $('saveConvertedVideo').dataset.objectUrl; }
-      let inputName = 'video-input.mp4';
-      try {
-        const engine = await getFFmpeg();
-        const ext = (file.name.split('.').pop() || 'mp4').toLowerCase().replace(/[^a-z0-9]/g, '') || 'mp4';
-        inputName = 'video-input.' + ext;
-        await engine.writeFile(inputName, new Uint8Array(await file.arrayBuffer()));
-        const height = $('videoQuality').value;
-        $('videoStatus').textContent = 'Converting video to ' + height + 'p… keep this page open.';
-        await engine.exec(['-i', inputName, '-vf', 'scale=-2:' + height, '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '23', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', 'output-video.mp4']);
-        const data = await engine.readFile('output-video.mp4');
-        if (!data || !data.length) throw new Error('The converted video file is empty.');
-        const blob = new Blob([data], {type:'video/mp4'});
-        const url = URL.createObjectURL(blob);
-        const saveLink = $('saveConvertedVideo');
-        if (saveLink.dataset.objectUrl) URL.revokeObjectURL(saveLink.dataset.objectUrl);
-        saveLink.dataset.objectUrl = url;
-        saveLink.href = url;
-        saveLink.download = (file.name.replace(/\.[^.]+$/, '') || 'video') + '-' + height + 'p.mp4';
-        saveLink.hidden = false;
-        $('videoStatus').textContent = 'Conversion complete. Tap the “Download Converted Video” button below to save it.';
-        try { await engine.deleteFile(inputName); } catch {}
-        try { await engine.deleteFile('output-video.mp4'); } catch {}
-      } catch (error) {
-        console.error(error);
-        $('videoStatus').textContent = 'Conversion failed: ' + (error && error.message ? error.message : 'unknown error') + '. Try a short MP4 under 150 MB and keep this page open.';
-      } finally { btn.disabled = false; }
-    });
-
-    window.addEventListener('beforeunload', () => {
-      if (videoUrl) URL.revokeObjectURL(videoUrl);
-    });
+    input.addEventListener('input', updateLinkPreview);
+    input.addEventListener('paste', () => setTimeout(updateLinkPreview, 0));
   </script>
 </body>
 </html>
