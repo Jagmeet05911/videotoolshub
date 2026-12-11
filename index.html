@@ -75,6 +75,10 @@
           <input id="audioVideoFile" type="file" accept="video/*" aria-label="Choose a video to convert to MP3">
           <div class="hint">For best results on a phone, start with a short video and keep this page open.</div>
         </div>
+        <label for="mp3Quality" class="small">MP3 quality</label>
+        <select id="mp3Quality" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;background:#0b1525;color:var(--text);border:1px solid var(--line)">
+          <option value="128">128 kbps — smaller file</option><option value="192" selected>192 kbps — recommended</option><option value="320">320 kbps — best MP3 setting</option>
+        </select>
         <button class="btn" id="convertBtn" type="button" disabled>Convert to MP3</button>
         <progress class="progress" id="progress" value="0" max="100" hidden></progress>
         <p class="status" id="mp3Status" role="status" aria-live="polite">Choose a video to enable MP3 conversion.</p>
@@ -111,33 +115,6 @@
       $('videoStatus').textContent = 'Video ready. Use “Save video copy” to save it to your device.';
     });
 
-
-    $('loadUrlBtn').addEventListener('click', async () => {
-      const raw = $('mediaUrl').value.trim();
-      if (!raw) { $('linkStatus').textContent = 'Paste a direct video-file URL first.'; return; }
-      let url;
-      try { url = new URL(raw); } catch { $('linkStatus').textContent = 'Please enter a valid URL.'; return; }
-      if (url.protocol !== 'https:' && url.protocol !== 'http:') { $('linkStatus').textContent = 'Only http/https links are supported.'; return; }
-      $('loadUrlBtn').disabled = true;
-      $('linkStatus').textContent = 'Trying to load the direct video file…';
-      try {
-        const response = await fetch(url.href, { mode: 'cors' });
-        if (!response.ok) throw new Error('The host did not return a video file.');
-        const blob = await response.blob();
-        if (!blob.type.startsWith('video/')) throw new Error('That link did not return a recognizable video file. Paste a direct .mp4 or .webm file URL.');
-        const nameFromUrl = decodeURIComponent(url.pathname.split('/').pop() || 'linked-video.mp4');
-        const file = new File([blob], nameFromUrl, { type: blob.type });
-        const videoTransfer = new DataTransfer(); videoTransfer.items.add(file);
-        $('videoFile').files = videoTransfer.files;
-        $('videoFile').dispatchEvent(new Event('change'));
-        const audioTransfer = new DataTransfer(); audioTransfer.items.add(file);
-        $('audioVideoFile').files = audioTransfer.files;
-        $('audioVideoFile').dispatchEvent(new Event('change'));
-        $('linkStatus').textContent = 'Video loaded. You can preview/save it above or convert it to MP3 below.';
-      } catch (error) {
-        $('linkStatus').textContent = 'Could not load this link. Use a direct video-file URL from a host that allows browser access (CORS), or choose the file from your device. YouTube, Facebook and Instagram page links are not direct media files.';
-      } finally { $('loadUrlBtn').disabled = false; }
-    });
 
 $('audioVideoFile').addEventListener('change', () => {
       const file = $('audioVideoFile').files?.[0];
@@ -221,7 +198,7 @@ $('audioVideoFile').addEventListener('change', () => {
         inputName += '.' + ext;
         await engine.writeFile(inputName, new Uint8Array(await file.arrayBuffer()));
         $('mp3Status').textContent = 'Extracting audio… keep this page open.';
-        await engine.exec(['-i', inputName, '-vn', '-codec:a', 'libmp3lame', '-q:a', '2', 'output.mp3']);
+        const bitrate = $('mp3Quality').value;\n        await engine.exec(['-i', inputName, '-vn', '-codec:a', 'libmp3lame', '-b:a', bitrate + 'k', 'output.mp3']);
         const data = await engine.readFile('output.mp3');
         const blob = new Blob([data], { type: 'audio/mpeg' });
         if (mp3Url) URL.revokeObjectURL(mp3Url);
