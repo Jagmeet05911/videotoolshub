@@ -132,10 +132,10 @@
     const status = document.getElementById('downloadStatus');
 
     function classifyUrl(url) {
-      const host = url.hostname.toLowerCase().replace(/^www\\./, '');
+      const host = url.hostname.toLowerCase().replace(/^www\./, '');
       if (host === 'facebook.com' || host.endsWith('.facebook.com') || host === 'fb.watch' || host.endsWith('.fb.watch')) return 'facebook';
       if (host === 'instagram.com' || host.endsWith('.instagram.com')) return 'instagram';
-      if (/\\.(mp4|webm|ogg|ogv|mov)$/i.test(url.pathname)) return 'direct';
+      if (/\.(mp4|webm|ogg|ogv|mov)$/i.test(url.pathname)) return 'direct';
       return 'unsupported';
     }
 
@@ -167,7 +167,7 @@
         hint.textContent = 'Facebook preview only works for public videos that allow embedding. Facebook links cannot be downloaded by this static site.';
         status.textContent = 'Facebook download needs an authorized Meta integration; the download buttons are disabled rather than pretending to work.';
       } else if (type === 'instagram') {
-        const match = url.pathname.match(/^\\/(?:p|reel|tv)\\/([^/]+)/);
+        const match = url.pathname.match(/^\/(?:p|reel|tv)\/([^/]+)/);
         if (!match) {
           frame.textContent = 'Paste a public Instagram post or Reel URL.';
           hint.textContent = 'Use a full instagram.com/p/… or /reel/… link.';
