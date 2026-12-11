@@ -20,7 +20,7 @@
     gtag('js', new Date());
     gtag('config', 'G-DVBDPDY4QD');
   </script>
-  <title>Facebook & Instagram Video Tools | VideoTools Hub</title>
+  <title>Facebook Video Downloader | VideoTools Hub</title>
   <style>
     :root{color-scheme:dark;--bg:#eaf3ff;--panel:#ffffff;--line:#bfd7f2;--text:#12345a;--muted:#526f91;--accent:#0866d9;--accent2:#0756b5}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#cfe5ff 0,#eaf3ff 380px);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -32,6 +32,24 @@
     input[type=file]{max-width:100%;color:var(--muted)}.hint{font-size:12px;color:var(--muted);margin-top:12px}.result{display:none;margin-top:20px}.result video{width:100%;max-height:360px;background:#05080d;border-radius:12px}.details{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.pill{background:#e5f0ff;border:1px solid var(--line);padding:7px 11px;border-radius:999px;font-size:13px;color:var(--muted)}
     h2{font-size:23px;margin:0 0 12px}.small{color:var(--muted);font-size:14px;margin:0}.btn{display:inline-block;border:0;border-radius:9px;padding:12px 17px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;margin:12px 8px 0 0}.btn:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#edf5fc;color:#234565;border:1px solid #c8dced}.notice{border-left:3px solid var(--accent);padding:12px 15px;background:#eff7ff;border-radius:8px;color:#34536f;font-size:14px}.status{margin-top:14px;color:var(--muted);font-size:14px;min-height:22px}.progress{width:100%;height:9px;margin-top:12px;accent-color:var(--accent)}footer{color:var(--muted);font-size:13px;padding:25px 0 40px;text-align:center}a{color:var(--accent2)}.mainmenu{display:flex;gap:16px;flex-wrap:wrap}.mainmenu a{font-size:14px;font-weight:650;text-decoration:none;color:#315675}.mainmenu a:hover{color:var(--accent)}
     @media(max-width:560px){header{padding:34px 0 16px}.top{padding:16px 0}.panel{border-radius:17px}.choice{padding:18px}}
+  /* FDOWN-inspired simple downloader layout */
+    :root{color-scheme:light}
+    body{background:#f4f6f9;color:#202b3c}
+    .top{background:#fff;border:1px solid #e1e6ee;border-radius:12px;padding:14px 18px;margin-top:14px}
+    .brand{font-size:20px;color:#243b5a}
+    .tag{background:#eef4ff;color:#1764c0;border-color:#d6e4f8}
+    header{padding:48px 0 28px}
+    h1{font-size:clamp(32px,6vw,48px);letter-spacing:-1px;color:#202b3c}
+    h1 em{color:#2468c9}
+    .lead{font-size:16px}
+    .choices{display:none}
+    #link-tool{max-width:760px;text-align:center;padding:clamp(22px,5vw,38px);border-radius:12px}
+    #link-tool h2{font-size:25px}
+    #mediaUrl{min-height:54px;font-size:16px;background:#fff!important;border:1px solid #cbd4e1!important;color:#202b3c!important}
+    #downloadLinkBtn{min-height:52px;font-size:17px;background:#2468c9;border-radius:7px}
+    .panel{box-shadow:0 4px 16px #1c35500c;border-color:#e0e6ee}
+    .notice{background:#f1f6fd}
+    footer{color:#65758b}
   </style>
 </head>
 <body>
@@ -42,8 +60,8 @@
   <div class="wrap">
     <nav class="top"><div class="brand">VideoTools <span>Hub</span></div><div class="mainmenu"><a href="#link-tool">Downloader</a><a href="#how-to">How to use</a><a href="#faq">FAQ</a></div><div class="tag">FREE VIDEO TOOLS</div></nav>
     <header>
-      <h1>Facebook & Instagram<br><em>Video Tools</em></h1>
-      <p class="lead">Save your own Facebook and Instagram videos using Meta’s export tools, then preview, convert or save them here.</p>
+      <h1>Facebook Video <em>Downloader</em></h1>
+      <p class="lead">Download Facebook videos online. Paste a video link below to check whether a direct, permitted video file is available.</p>
     </header>
     <main>
       <nav class="choices" aria-label="Choose a tool">
@@ -54,16 +72,16 @@
 
 
       <section class="panel" id="link-tool" aria-labelledby="link-title">
-        <h2 id="link-title">Download Facebook & Instagram Videos</h2>
-        <p class="small" style="margin-bottom:14px">Paste a direct video file link that you own or have permission to download.</p>
-        <input id="mediaUrl" type="url" placeholder="Paste video link here…" aria-label="Video link" style="width:100%;padding:15px;border-radius:10px;border:1px solid var(--line);background:#edf5ff;color:var(--text)">
+        <h2 id="link-title">Download Facebook Videos</h2>
+        <p class="small" style="margin-bottom:14px">Enter Facebook video URL</p>
+        <input id="mediaUrl" type="url" placeholder="Paste Facebook video link here…" aria-label="Facebook video link" style="width:100%;padding:15px;border-radius:10px;border:1px solid var(--line);background:#edf5ff;color:var(--text)">
         <button class="btn" id="downloadLinkBtn" type="button" style="width:100%;margin:12px 0 0">Download</button>
         <div id="qualityOptions" hidden style="margin-top:16px">
           <p class="small">Choose download quality:</p>
           <button class="btn" id="highQualityBtn" type="button">High Quality</button>
           <button class="btn secondary" id="normalQualityBtn" type="button">Normal Quality</button>
         </div>
-        <p class="status" id="linkStatus" role="status" aria-live="polite">Paste a permitted direct video link and tap Download.</p>
+        <p class="status" id="linkStatus" role="status" aria-live="polite">Paste a video link and tap Download.</p>
         <p class="hint">Facebook/Instagram post links need a permitted platform/API download service. This page does not bypass private posts, login checks or platform security.</p>
       </section>
 
