@@ -42,29 +42,6 @@
       </nav>
 
 
-      <section class="panel" id="video-tool" aria-labelledby="video-title">
-        <h2 id="video-title">🎬 Video Preview & Save</h2>
-        <div class="drop">
-          <strong>Choose a video from your phone or computer</strong>
-          <p>Pick a video file stored on your device.</p>
-          <input id="videoFile" type="file" accept="video/*" aria-label="Choose a video file">
-          <div class="hint">The file is opened locally in your browser; it is not uploaded by this page.</div>
-        </div>
-        <div class="result" id="videoResult">
-          <video id="player" controls playsinline></video>
-          <div class="details" id="videoDetails"></div>
-          <a class="btn" id="saveVideo" href="#" download>Save video copy</a>
-          <label for="videoQuality" class="small">Video resolution</label>
-          <select id="videoQuality" style="display:inline-block;padding:11px;border-radius:10px;background:#0b1525;color:var(--text);border:1px solid var(--line)">
-            <option value="320">320p</option><option value="480">480p</option><option value="720" selected>HD 720p</option><option value="1080">Full HD 1080p</option><option value="1440">2K (1440p)</option>
-          </select>
-          <button class="btn secondary" id="convertVideoBtn" type="button">Convert Video</button>
-          <a class="btn" id="saveConvertedVideo" hidden download="converted-video.mp4">Download Converted Video</a>
-          <p class="hint">Output is limited by the original video quality. Choosing 1080p or 2K cannot add detail to a low-resolution source; 2K means 1440p output. Conversion may take time on phones.</p>
-        </div>
-        <p class="status" id="videoStatus" role="status" aria-live="polite">Choose a video to preview it.</p>
-      </section>
-
       <section class="panel" id="link-tool" aria-labelledby="link-title">
         <h2 id="link-title">🔗 Paste a video link & download</h2>
         <p class="small" style="margin-bottom:12px">Paste a direct MP4/WebM video-file link that you own or are allowed to download. Social-media post links need the platform's official download/export route.</p>
@@ -76,6 +53,29 @@
         <button class="btn" id="loadLinkBtn" type="button">Check link</button>
         <button class="btn secondary" id="processLinkBtn" type="button" hidden>Prepare my download</button>
         <p class="status" id="linkStatus" role="status" aria-live="polite">Step 1: paste your direct video-file link and tap Check link.</p>
+      </section>
+
+      <section class="panel" id="video-tool" aria-labelledby="video-title">
+        <h2 id="video-title">🎬 Video Preview & Save</h2>
+        <div class="drop">
+          <strong>Choose a video from your phone or computer</strong>
+          <p>Pick a video file stored on your device.</p>
+          <input id="videoFile" type="file" accept="video/*" aria-label="Choose a video file">
+          <div class="hint">The file is opened locally in your browser; it is not uploaded by this page.</div>
+        </div>
+        <div class="result" id="videoResult">
+          <video id="player" controls playsinline></video>
+          <div class="details" id="videoDetails"></div>
+          <a class="btn" id="saveVideo" href="#" download>Download Original Video</a>
+          <label for="videoQuality" class="small">Video resolution</label>
+          <select id="videoQuality" style="display:inline-block;padding:11px;border-radius:10px;background:#0b1525;color:var(--text);border:1px solid var(--line)">
+            <option value="320">320p</option><option value="480">480p</option><option value="720" selected>HD 720p</option><option value="1080">Full HD 1080p</option><option value="1440">2K (1440p)</option>
+          </select>
+          <button class="btn secondary" id="convertVideoBtn" type="button">Convert Video</button>
+          <a class="btn" id="saveConvertedVideo" hidden download="converted-video.mp4">Download Converted Video</a>
+          <p class="hint">Output is limited by the original video quality. Choosing 1080p or 2K cannot add detail to a low-resolution source; 2K means 1440p output. Conversion may take time on phones.</p>
+        </div>
+        <p class="status" id="videoStatus" role="status" aria-live="polite">Choose a video to preview it.</p>
       </section>
 
       <section class="panel" id="mp3-tool" aria-labelledby="mp3-title">
@@ -134,6 +134,7 @@
       $('player').src = videoUrl;
       $('videoResult').style.display = 'block';
       $('saveConvertedVideo').hidden = true;
+      if ($('saveConvertedVideo').dataset.objectUrl) { URL.revokeObjectURL($('saveConvertedVideo').dataset.objectUrl); delete $('saveConvertedVideo').dataset.objectUrl; }
       $('videoDetails').replaceChildren();
       const size = file.size < 1048576 ? (file.size / 1024).toFixed(1) + ' KB' : (file.size / 1048576).toFixed(2) + ' MB';
       [file.name, size, file.type || 'Video file'].forEach(value => {
@@ -231,6 +232,8 @@ $('audioVideoFile').addEventListener('change', () => {
       if (!file || !file.type.startsWith('video/')) { $('videoStatus').textContent = 'Choose a video first.'; return; }
       if (file.size > 150 * 1024 * 1024) { $('videoStatus').textContent = 'For this browser tool, choose a video under 150 MB.'; return; }
       const btn = $('convertVideoBtn'); btn.disabled = true;
+      $('saveConvertedVideo').hidden = true;
+      if ($('saveConvertedVideo').dataset.objectUrl) { URL.revokeObjectURL($('saveConvertedVideo').dataset.objectUrl); delete $('saveConvertedVideo').dataset.objectUrl; }
       let inputName = 'video-input.mp4';
       try {
         const engine = await getFFmpeg();
