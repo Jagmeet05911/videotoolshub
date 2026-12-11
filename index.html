@@ -138,7 +138,7 @@
       preview.hidden = false;
       const host = url.hostname.toLowerCase();
 
-      if (/(^|\\.)facebook\\.com$|(^|\\.)fb\\.watch$/.test(host)) {
+      if (/(^|\.)facebook\.com$|(^|\.)fb\.watch$/.test(host)) {
         const iframe = document.createElement('iframe');
         iframe.src = 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(url.href) + '&show_text=false';
         iframe.title = 'Facebook video preview';
@@ -147,8 +147,8 @@
         iframe.allowFullscreen = true;
         frame.appendChild(iframe);
         hint.textContent = 'Facebook preview works only for public videos with embedding enabled.';
-      } else if (/(^|\\.)instagram\\.com$/.test(host)) {
-        const match = url.pathname.match(/^\\/(?:p|reel|tv)\\/([^/]+)/);
+      } else if (/(^|\.)instagram\.com$/.test(host)) {
+        const match = url.pathname.match(/^\/(?:p|reel|tv)\/([^/]+)/);
         if (!match) {
           frame.textContent = 'Paste a public Instagram post or Reel link.';
           hint.textContent = 'Some Instagram links do not support embedding.';
@@ -180,12 +180,12 @@
       let url;
       try { url = new URL(raw); } catch { status.textContent = 'Please paste a valid video link.'; return; }
       const host = url.hostname.toLowerCase();
-      const social = /(^|\\.)facebook\\.com$|(^|\\.)fb\\.watch$|(^|\\.)instagram\\.com$/.test(host);
+      const social = /(^|\.)facebook\.com$|(^|\.)fb\.watch$|(^|\.)instagram\.com$/.test(host);
       if (social) {
         status.textContent = 'Facebook/Instagram preview does not provide the video file. An authorized download service is needed for this link.';
         return;
       }
-      if (/\\.(mp4|webm)(?:$|\\?)/i.test(url.href)) {
+      if (/\.(mp4|webm)(?:$|\\?)/i.test(url.href)) {
         const a = document.createElement('a');
         a.href = url.href;
         a.download = 'video-' + quality + (url.pathname.toLowerCase().endsWith('.webm') ? '.webm' : '.mp4');
