@@ -22,15 +22,15 @@
   </script>
   <title>VideoTools Hub — Video & MP3 Tools</title>
   <style>
-    :root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#26364e;--text:#f3f6fb;--muted:#aab8cc;--accent:#73e0bd;--accent2:#9bc5ff}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#203454 0,transparent 55%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-    .wrap{width:min(960px,92%);margin:auto}.top{padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800;letter-spacing:.2px}.brand span{color:var(--accent)}.tag{font-size:12px;color:var(--accent);border:1px solid #356b62;border-radius:999px;padding:5px 10px}
+    :root{color-scheme:dark;--bg:#f4f8fc;--panel:#ffffff;--line:#d7e2ee;--text:#172b43;--muted:#64778d;--accent:#1877d2;--accent2:#1268b3}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#eaf4ff 0,var(--bg) 360px);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    .wrap{width:min(960px,92%);margin:auto}.top{padding:18px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.brand{font-weight:800;letter-spacing:.2px;font-size:21px;color:#17395d}.brand span{color:var(--accent)}.tag{font-size:12px;color:#1268b3;border:1px solid #b7d5f1;border-radius:999px;padding:5px 10px;background:#e7f3ff}
     header{text-align:center;padding:48px 0 24px}h1{font-size:clamp(34px,7vw,58px);line-height:1.06;margin:0 0 16px;letter-spacing:-1.8px}h1 em{font-style:normal;color:var(--accent)}.lead{color:var(--muted);max-width:650px;margin:0 auto}
-    .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:22px 0 28px}.choice{display:block;text-decoration:none;color:var(--text);background:linear-gradient(145deg,#17253a,#111b2c);border:1px solid var(--line);border-radius:18px;padding:22px;transition:border-color .2s,transform .2s}.choice:hover{border-color:var(--accent);transform:translateY(-2px)}.choice .ico{font-size:30px}.choice b{display:block;font-size:19px;margin:7px 0}.choice p{color:var(--muted);font-size:14px;margin:0}
-    .panel{background:linear-gradient(145deg,#17253a,#111b2c);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,30px);margin:22px auto;box-shadow:0 18px 55px #0004;scroll-margin-top:16px}
-    .drop{border:1.5px dashed #55718f;border-radius:16px;padding:25px 16px;text-align:center;background:#0b1525}.drop strong{display:block;font-size:19px;margin:7px 0}.drop p{color:var(--muted);font-size:14px;margin:5px 0 15px}
-    input[type=file]{max-width:100%;color:var(--muted)}.hint{font-size:12px;color:var(--muted);margin-top:12px}.result{display:none;margin-top:20px}.result video{width:100%;max-height:360px;background:#05080d;border-radius:12px}.details{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.pill{background:#0b1525;border:1px solid var(--line);padding:7px 11px;border-radius:999px;font-size:13px;color:var(--muted)}
-    h2{font-size:23px;margin:0 0 12px}.small{color:var(--muted);font-size:14px;margin:0}.btn{display:inline-block;border:0;border-radius:11px;padding:12px 17px;background:var(--accent);color:#092018;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;margin:12px 8px 0 0}.btn:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#243750;color:var(--text);border:1px solid #45617e}.notice{border-left:3px solid var(--accent);padding:12px 15px;background:#10251f;border-radius:8px;color:#c8e9df;font-size:14px}.status{margin-top:14px;color:var(--muted);font-size:14px;min-height:22px}.progress{width:100%;height:9px;margin-top:12px;accent-color:var(--accent)}footer{color:var(--muted);font-size:13px;padding:25px 0 40px;text-align:center}a{color:var(--accent2)}
+    .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:22px 0 28px}.choice{display:block;text-decoration:none;color:var(--text);background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 5px 18px #1d4d7710;transition:border-color .2s,transform .2s}.choice:hover{border-color:var(--accent);transform:translateY(-2px)}.choice .ico{font-size:30px}.choice b{display:block;font-size:19px;margin:7px 0}.choice p{color:var(--muted);font-size:14px;margin:0}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,30px);margin:22px auto;box-shadow:0 8px 28px #1d4d7712;scroll-margin-top:16px}
+    .drop{border:1.5px dashed #9bbbd8;border-radius:14px;padding:25px 16px;text-align:center;background:#f6fbff}.drop strong{display:block;font-size:19px;margin:7px 0}.drop p{color:var(--muted);font-size:14px;margin:5px 0 15px}
+    input[type=file]{max-width:100%;color:var(--muted)}.hint{font-size:12px;color:var(--muted);margin-top:12px}.result{display:none;margin-top:20px}.result video{width:100%;max-height:360px;background:#05080d;border-radius:12px}.details{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.pill{background:#f3f8fd;border:1px solid var(--line);padding:7px 11px;border-radius:999px;font-size:13px;color:var(--muted)}
+    h2{font-size:23px;margin:0 0 12px}.small{color:var(--muted);font-size:14px;margin:0}.btn{display:inline-block;border:0;border-radius:9px;padding:12px 17px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;margin:12px 8px 0 0}.btn:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#edf5fc;color:#234565;border:1px solid #c8dced}.notice{border-left:3px solid var(--accent);padding:12px 15px;background:#eff7ff;border-radius:8px;color:#34536f;font-size:14px}.status{margin-top:14px;color:var(--muted);font-size:14px;min-height:22px}.progress{width:100%;height:9px;margin-top:12px;accent-color:var(--accent)}footer{color:var(--muted);font-size:13px;padding:25px 0 40px;text-align:center}a{color:var(--accent2)}.mainmenu{display:flex;gap:16px;flex-wrap:wrap}.mainmenu a{font-size:14px;font-weight:650;text-decoration:none;color:#315675}.mainmenu a:hover{color:var(--accent)}
     @media(max-width:560px){header{padding:34px 0 16px}.top{padding:16px 0}.panel{border-radius:17px}.choice{padding:18px}}
   </style>
 </head>
@@ -40,10 +40,10 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <div class="wrap">
-    <nav class="top"><div class="brand">VideoTools <span>Hub</span></div><div class="tag">FREE TOOLS</div></nav>
+    <nav class="top"><div class="brand">VideoTools <span>Hub</span></div><div class="mainmenu"><a href="#link-tool">Downloader</a><a href="#how-to">How to use</a><a href="#faq">FAQ</a></div><div class="tag">FREE VIDEO TOOLS</div></nav>
     <header>
-      <h1>Video & Audio<br><em>Tools in one place</em></h1>
-      <p class="lead">Choose a tool below. Your selected media stays on your device while it is processed in your browser.</p>
+      <h1>Online Video<br><em>Downloader</em></h1>
+      <p class="lead">Paste a direct video-file link to check and save a video you own or have permission to download.</p>
     </header>
     <main>
       <nav class="choices" aria-label="Choose a tool">
@@ -56,9 +56,9 @@
       <section class="panel" id="link-tool" aria-labelledby="link-title">
         <h2 id="link-title">🔗 Paste a video link & download</h2>
         <p class="small" style="margin-bottom:12px">Paste a direct MP4/WebM video-file link that you own or are allowed to download. Social-media post links need the platform's official download/export route.</p>
-        <input id="mediaUrl" type="url" placeholder="Paste direct video link here (https://…/video.mp4)" aria-label="Video file URL" style="width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#0b1525;color:var(--text)">
+        <input id="mediaUrl" type="url" placeholder="Paste direct video link here (https://…/video.mp4)" aria-label="Video file URL" style="width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#f8fbff;color:var(--text)">
         <label for="linkVideoQuality" class="small">Video quality</label>
-        <select id="linkVideoQuality" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;background:#0b1525;color:var(--text);border:1px solid var(--line)">
+        <select id="linkVideoQuality" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;background:#f8fbff;color:var(--text);border:1px solid var(--line)">
           <option value="320">320p</option><option value="480">480p</option><option value="720" selected>HD 720p</option><option value="1080">Full HD 1080p</option><option value="1440">2K (1440p)</option>
         </select>
         <button class="btn" id="loadLinkBtn" type="button">Check link</button>
@@ -79,7 +79,7 @@
           <div class="details" id="videoDetails"></div>
           <a class="btn" id="saveVideo" href="#" download>Download Original Video</a>
           <label for="videoQuality" class="small">Video resolution</label>
-          <select id="videoQuality" style="display:inline-block;padding:11px;border-radius:10px;background:#0b1525;color:var(--text);border:1px solid var(--line)">
+          <select id="videoQuality" style="display:inline-block;padding:11px;border-radius:10px;background:#f8fbff;color:var(--text);border:1px solid var(--line)">
             <option value="320">320p</option><option value="480">480p</option><option value="720" selected>HD 720p</option><option value="1080">Full HD 1080p</option><option value="1440">2K (1440p)</option>
           </select>
           <button class="btn secondary" id="convertVideoBtn" type="button">Convert Video</button>
@@ -99,7 +99,7 @@
           <div class="hint">For best results on a phone, start with a short video and keep this page open.</div>
         </div>
         <label for="mp3Quality" class="small">MP3 quality</label>
-        <select id="mp3Quality" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;background:#0b1525;color:var(--text);border:1px solid var(--line)">
+        <select id="mp3Quality" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;background:#f8fbff;color:var(--text);border:1px solid var(--line)">
           <option value="128">128 kbps — smaller file</option><option value="192" selected>192 kbps — recommended</option><option value="320">320 kbps — best MP3 setting</option>
         </select>
         <button class="btn" id="convertBtn" type="button" disabled>Convert to MP3</button>
@@ -108,6 +108,16 @@
         <a class="btn" id="saveMp3" hidden download="audio.mp3">Download MP3</a>
       </section>
 
+      <section class="panel" id="how-to">
+        <h2>How to use VideoTools Hub</h2>
+        <ol><li>Paste a direct MP4 or WebM video-file link in the downloader.</li><li>Tap Check link and wait for the video to load.</li><li>Choose a supported quality and prepare your download.</li></ol>
+        <p class="small">Social-media post URLs are not direct media-file links. Use the platform’s official download or export option for your own content.</p>
+      </section>
+      <section class="panel" id="faq">
+        <h2>Frequently Asked Questions</h2>
+        <h3>Why is my social-media link not working?</h3><p class="small">This browser tool accepts direct media-file URLs, not Facebook, Instagram or YouTube webpage links.</p>
+        <h3>Are my files uploaded?</h3><p class="small">Files selected from your device are processed in your browser by these tools.</p>
+      </section>
       <section class="panel">
         <h2>Respect creators and privacy</h2>
         <div class="notice">Use these tools only for videos and audio you own or have permission to download, copy or convert. This site does not download or fetch videos from YouTube, Instagram or Facebook.</div>
