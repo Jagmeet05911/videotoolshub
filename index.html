@@ -66,11 +66,24 @@
       </section>
 
       <section class="panel" id="link-tool" aria-labelledby="link-title">
-        <h2 id="link-title">🔗 Paste a direct video link</h2>
-        <p class="small" style="margin-bottom:12px">Use a direct link to a video file you own or are authorized to download (for example, an MP4 URL). Social-media page links are not supported.</p>
-        <input id="mediaUrl" type="url" placeholder="https://example.com/my-video.mp4" aria-label="Direct video file URL" style="width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#0b1525;color:var(--text)">
-        <button class="btn" id="loadLinkBtn" type="button">Load video link</button>
-        <p class="status" id="linkStatus" role="status" aria-live="polite">Paste a direct media-file URL. The source server must allow browser access (CORS).</p>
+        <h2 id="link-title">🔗 Paste a video link & download</h2>
+        <p class="small" style="margin-bottom:12px">Paste a direct MP4/WebM video-file link that you own or are allowed to download. Choose the output first. Social-media post links need the platform's official download/export route.</p>
+        <input id="mediaUrl" type="url" placeholder="Paste direct video link here (https://…/video.mp4)" aria-label="Video file URL" style="width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#0b1525;color:var(--text)">
+        <label for="linkOutput" class="small" style="display:block;margin-top:14px">What do you want?</label>
+        <select id="linkOutput" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;background:#0b1525;color:var(--text);border:1px solid var(--line)">
+          <option value="video">Video download</option><option value="mp3">MP3 download</option>
+        </select>
+        <label for="linkVideoQuality" class="small">Video quality</label>
+        <select id="linkVideoQuality" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;background:#0b1525;color:var(--text);border:1px solid var(--line)">
+          <option value="320">320p</option><option value="480">480p</option><option value="720" selected>HD 720p</option><option value="1080">Full HD 1080p</option><option value="1440">2K (1440p)</option>
+        </select>
+        <label for="linkMp3Quality" class="small">MP3 quality</label>
+        <select id="linkMp3Quality" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;background:#0b1525;color:var(--text);border:1px solid var(--line)">
+          <option value="128">128 kbps</option><option value="192" selected>192 kbps</option><option value="320">320 kbps</option>
+        </select>
+        <button class="btn" id="loadLinkBtn" type="button">Check link</button>
+        <button class="btn secondary" id="processLinkBtn" type="button" hidden>Prepare my download</button>
+        <p class="status" id="linkStatus" role="status" aria-live="polite">Step 1: paste your direct video-file link and tap Check link.</p>
       </section>
 
       <section class="panel" id="mp3-tool" aria-labelledby="mp3-title">
@@ -152,15 +165,22 @@ $('audioVideoFile').addEventListener('change', () => {
     $('loadLinkBtn').addEventListener('click', async () => {
       const raw = $('mediaUrl').value.trim();
       let url;
-      try { url = new URL(raw); } catch { $('linkStatus').textContent = 'Please enter a valid direct video-file URL.'; return; }
+      try { url = new URL(raw); } catch { $('linkStatus').textContent = 'Please enter a valid link starting with https://'; return; }
       if (url.protocol !== 'https:' && url.protocol !== 'http:') { $('linkStatus').textContent = 'Only HTTP or HTTPS links are supported.'; return; }
+      const host = url.hostname.toLowerCase();
+      if (/(^|\\.)youtube\\.com$|(^|\\.)youtu\\.be$|(^|\\.)instagram\\.com$|(^|\\.)facebook\\.com$|(^|\\.)fb\\.watch$/.test(host)) {
+        $('processLinkBtn').hidden = true;
+        $('linkStatus').textContent = 'This is a social-media page link. This browser tool cannot extract downloads from platform pages. For your own content, use the platform’s official download/export option, then open the saved file in VideoTools Hub.';
+        return;
+      }
       $('loadLinkBtn').disabled = true;
       $('linkStatus').textContent = 'Loading the media file…';
       try {
         const response = await fetch(url.href, { mode: 'cors' });
         if (!response.ok) throw new Error('The source did not provide the file.');
         const type = (response.headers.get('content-type') || '').split(';')[0].trim();
-        if (!type.startsWith('video/')) throw new Error('This is not a direct video-file URL. Use an MP4 or another video file link.');
+        const looksLikeVideo = /\\.(mp4|webm|mov|m4v|mkv|avi)(\\?|$)/i.test(url.pathname + url.search);
+        if (!type.startsWith('video/') && !(type === 'application/octet-stream' && looksLikeVideo)) throw new Error('This link did not return a direct video file. Use an MP4/WebM file URL, not a webpage.');
         const blob = await response.blob();
         if (blob.size > 150 * 1024 * 1024) throw new Error('The file is larger than the 150 MB starter limit.');
         const name = decodeURIComponent(url.pathname.split('/').pop() || 'linked-video.mp4');
@@ -175,10 +195,26 @@ $('audioVideoFile').addEventListener('change', () => {
         $('saveVideo').href = videoUrl;
         $('saveVideo').download = name;
         $('videoStatus').textContent = 'Linked video ready to save.';
-        $('linkStatus').textContent = 'Video loaded successfully. You can save it or convert it to MP3 below.';
+        $('processLinkBtn').hidden = false;
+        $('linkStatus').textContent = 'Link checked and video loaded. Step 2: choose Video or MP3 and quality above, then tap Prepare my download.';
       } catch (err) {
         $('linkStatus').textContent = err.message || 'Could not load this link. The host may block browser access (CORS), or the URL may be a platform page instead of a direct video file.';
       } finally { $('loadLinkBtn').disabled = false; }
+    });
+
+    $('processLinkBtn').addEventListener('click', () => {
+      if (!selectedVideo) { $('linkStatus').textContent = 'Check and load a direct video link first.'; return; }
+      if ($('linkOutput').value === 'mp3') {
+        $('mp3Quality').value = $('linkMp3Quality').value;
+        $('mp3-tool').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        $('convertBtn').click();
+        $('linkStatus').textContent = 'MP3 conversion started. Keep this page open; the Download MP3 button will appear when ready.';
+      } else {
+        $('videoQuality').value = $('linkVideoQuality').value;
+        $('video-tool').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        $('convertVideoBtn').click();
+        $('linkStatus').textContent = 'Video conversion started. Keep this page open; the Download Converted Video button will appear when ready.';
+      }
     });
 
     async function getFFmpeg() {
