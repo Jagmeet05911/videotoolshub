@@ -10,7 +10,7 @@
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-WD2245HT');</script>
   <!-- End Google Tag Manager -->
-  <meta name="description" content="Free browser-based video tools for videos and audio you own or are authorized to use. Convert your own video to MP3 locally.">
+  <meta name="description" content="Free browser-based video tools for videos you own or are authorized to use.">
   <meta name="theme-color" content="#101827">
   <!-- Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-DVBDPDY4QD"></script>
@@ -67,8 +67,7 @@
       <nav class="choices" aria-label="Choose a tool">
         <a class="choice" href="#link-tool"><span class="ico" aria-hidden="true">⬇️</span><b>Video Downloader</b><p>Paste a video link and download an available video file.</p></a>
         <a class="choice" href="#video-tool"><span class="ico" aria-hidden="true">🎬</span><b>Video Preview & Save</b><p>Open a video from your device and save a copy.</p></a>
-        <a class="choice" href="#mp3-tool"><span class="ico" aria-hidden="true">🎵</span><b>Video to MP3</b><p>Extract audio from your own video.</p></a>
-      </nav>
+</nav>
 
 
       <section class="panel" id="link-tool" aria-labelledby="link-title">
@@ -108,25 +107,6 @@
         <p class="status" id="videoStatus" role="status" aria-live="polite">Choose a video to preview it.</p>
       </section>
 
-      <section class="panel" id="mp3-tool" aria-labelledby="mp3-title">
-        <h2 id="mp3-title">🎵 Convert Video to MP3</h2>
-        <p class="small" style="margin-bottom:15px">Select a video you own or have permission to edit. Audio extraction runs on your device. The first conversion downloads the conversion engine, so it may take a little while and use mobile data.</p>
-        <div class="drop">
-          <strong>Select your video file</strong>
-          <p>MP4, MOV, WebM and other browser-readable video files.</p>
-          <input id="audioVideoFile" type="file" accept="video/*" aria-label="Choose a video to convert to MP3">
-          <div class="hint">For best results on a phone, start with a short video and keep this page open.</div>
-        </div>
-        <label for="mp3Quality" class="small">MP3 quality</label>
-        <select id="mp3Quality" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;background:#f8fbff;color:var(--text);border:1px solid var(--line)">
-          <option value="128">128 kbps — smaller file</option><option value="192" selected>192 kbps — recommended</option><option value="320">320 kbps — best MP3 setting</option>
-        </select>
-        <button class="btn" id="convertBtn" type="button" disabled>Convert to MP3</button>
-        <progress class="progress" id="progress" value="0" max="100" hidden></progress>
-        <p class="status" id="mp3Status" role="status" aria-live="polite">Choose a video to enable MP3 conversion.</p>
-        <a class="btn" id="saveMp3" hidden download="audio.mp3">Download MP3</a>
-      </section>
-
       <section class="panel" id="how-to">
         <h2>How to use VideoTools Hub</h2>
         <ol><li>For your own Facebook or Instagram videos, request a copy in Meta Accounts Center.</li><li>When the export is ready, save the video file to your phone.</li><li>Choose that file in Video Preview & Save to preview or save a copy.</li></ol>
@@ -164,7 +144,7 @@
   <script type="module">
     const $ = id => document.getElementById(id);
     $('year').textContent = new Date().getFullYear();
-    let videoUrl = null, mp3Url = null, ffmpeg = null, ffmpegLoading = null, selectedVideo = null;
+    let videoUrl = null, ffmpeg = null, ffmpegLoading = null, selectedVideo = null;
     $('videoFile').addEventListener('change', () => {
       const file = $('videoFile').files?.[0];
       if (!file) return;
@@ -186,16 +166,7 @@
     });
 
 
-$('audioVideoFile').addEventListener('change', () => {
-      const file = $('audioVideoFile').files?.[0];
-      selectedVideo = file && file.type.startsWith('video/') ? file : null;
-      $('convertBtn').disabled = !selectedVideo;
-      $('mp3Status').textContent = file ? (file.type.startsWith('video/') ? 'Ready to convert: ' + file.name : 'Please choose a valid video file.') : 'Choose a video to enable MP3 conversion.';
-      $('saveMp3').hidden = true;
-      if (mp3Url) { URL.revokeObjectURL(mp3Url); mp3Url = null; }
-    });
-
-    let linkedBlob = null, linkedName = 'video.mp4';
+let linkedBlob = null, linkedName = 'video.mp4';
     $('downloadLinkBtn').addEventListener('click', async () => {
       const raw = $('mediaUrl').value.trim();
       let url;
@@ -253,14 +224,14 @@ $('audioVideoFile').addEventListener('change', () => {
       if (ffmpeg) return ffmpeg;
       if (ffmpegLoading) return ffmpegLoading;
       ffmpegLoading = (async () => {
-        $('mp3Status').textContent = 'Loading the audio converter for the first time… Please wait.';
+        $('videoStatus').textContent = 'Loading video converter… Please wait.';
         const { FFmpeg } = await import('https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js');
         const { toBlobURL } = await import('https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.2/dist/esm/index.js');
         const instance = new FFmpeg();
         instance.on('progress', ({ progress }) => {
           $('progress').hidden = false;
           $('progress').value = Math.max(0, Math.min(100, Math.round(progress * 100)));
-          $('mp3Status').textContent = 'Converting video to MP3… ' + $('progress').value + '%';
+          $('videoStatus').textContent = 'Converting video… ' + $('progress').value + '%';
         });
         const base = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';
         await instance.load({
@@ -308,45 +279,8 @@ $('audioVideoFile').addEventListener('change', () => {
       } finally { btn.disabled = false; }
     });
 
-    $('convertBtn').addEventListener('click', async () => {
-      const file = selectedVideo;
-      if (!file || !file.type.startsWith('video/')) return;
-      if (file.size > 150 * 1024 * 1024) {
-        $('mp3Status').textContent = 'This starter tool supports files up to 150 MB. Try a shorter or smaller video.';
-        return;
-      }
-      $('convertBtn').disabled = true;
-      $('saveMp3').hidden = true;
-      $('progress').hidden = false; $('progress').value = 0;
-      let inputName = 'input-video';
-      try {
-        const engine = await getFFmpeg();
-        const ext = (file.name.split('.').pop() || 'mp4').toLowerCase().replace(/[^a-z0-9]/g, '') || 'mp4';
-        inputName += '.' + ext;
-        await engine.writeFile(inputName, new Uint8Array(await file.arrayBuffer()));
-        $('mp3Status').textContent = 'Extracting audio… keep this page open.';
-        const bitrate = $('mp3Quality').value;
-        await engine.exec(['-i', inputName, '-vn', '-codec:a', 'libmp3lame', '-b:a', bitrate + 'k', 'output.mp3']);
-        const data = await engine.readFile('output.mp3');
-        const blob = new Blob([data], { type: 'audio/mpeg' });
-        if (mp3Url) URL.revokeObjectURL(mp3Url);
-        mp3Url = URL.createObjectURL(blob);
-        $('saveMp3').href = mp3Url;
-        $('saveMp3').download = (file.name.replace(/\.[^.]+$/, '') || 'audio') + '.mp3';
-        $('saveMp3').hidden = false;
-        $('mp3Status').textContent = 'Done! Your MP3 is ready. Tap “Download MP3”.';
-        await engine.deleteFile(inputName);
-        await engine.deleteFile('output.mp3');
-      } catch (error) {
-        console.error(error);
-        $('mp3Status').textContent = 'Conversion could not finish. Try a smaller MP4 video or a modern browser, and check your internet connection for the first-time converter download.';
-      } finally {
-        $('convertBtn').disabled = false;
-      }
-    });
     window.addEventListener('beforeunload', () => {
       if (videoUrl) URL.revokeObjectURL(videoUrl);
-      if (mp3Url) URL.revokeObjectURL(mp3Url);
     });
   </script>
 </body>
