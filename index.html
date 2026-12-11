@@ -76,6 +76,11 @@
           <h3 style="font-size:18px;margin:0 0 10px">Video Preview</h3>
           <div id="previewFrame" style="width:100%;aspect-ratio:16/9;background:#101827;border-radius:10px;overflow:hidden;display:grid;place-items:center"></div>
           <p class="hint" id="previewHint">Preview appears when the link supports embedding.</p>
+          <div id="downloadChoices" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">
+            <button class="btn" id="highQualityBtn" type="button" style="width:100%;margin:0">High Quality Download</button>
+            <button class="btn secondary" id="normalQualityBtn" type="button" style="width:100%;margin:0">Normal Quality Download</button>
+          </div>
+          <p class="status" id="downloadStatus" role="status" aria-live="polite"></p>
         </div>
 
         <p class="hint">Paste a public Facebook or Instagram video link. Preview appears below when the post allows embedding.</p>
@@ -85,7 +90,7 @@
         <h2>How to use VideoTools Hub</h2>
         <ol><li>Copy a public Facebook or Instagram video link.</li><li>Paste it into the box above.</li><li>The preview will appear below if the post allows embedding.</li></ol>
       </section>
-      <section class="panel" id="faq">
+      <section class="panel" id="how-to">\n        <h2>How to use VideoTools Hub</h2>\n        <ol><li>Copy a public Facebook or Instagram video link.</li><li>Paste it into the box above.</li><li>The preview will appear below if the post allows embedding.</li></ol>\n      </section>\n      <section class="panel" id="faq">
         <h2>Frequently Asked Questions</h2>
         <h3>Why is the preview not showing?</h3><p class="small">The post may be private or its owner may have disabled embedding. Try a public video link.</p>
       </section>
@@ -166,6 +171,22 @@
       }
     }
 
+
+    function explainDownloadLimit() {
+      const raw = input.value.trim();
+      const status = document.getElementById('downloadStatus');
+      if (!raw) { status.textContent = 'Please paste a video link first.'; return; }
+      let url;
+      try { url = new URL(raw); } catch { status.textContent = 'Please paste a valid video link.'; return; }
+      const host = url.hostname.toLowerCase();
+      const social = /(^|\\.)facebook\\.com$|(^|\\.)fb\\.watch$|(^|\\.)instagram\\.com$/.test(host);
+      status.textContent = social
+        ? 'To download this Facebook/Instagram video, an authorized download service is required. Preview alone does not provide the video file.'
+        : 'This link may preview, but separate High and Normal quality files must be provided by the video source or an authorized download service.';
+    }
+
+    document.getElementById('highQualityBtn').addEventListener('click', explainDownloadLimit);
+    document.getElementById('normalQualityBtn').addEventListener('click', explainDownloadLimit);
     input.addEventListener('input', updateLinkPreview);
     input.addEventListener('paste', () => setTimeout(updateLinkPreview, 0));
   </script>
