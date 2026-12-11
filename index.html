@@ -239,7 +239,8 @@ $('audioVideoFile').addEventListener('change', () => {
         inputName += '.' + ext;
         await engine.writeFile(inputName, new Uint8Array(await file.arrayBuffer()));
         $('mp3Status').textContent = 'Extracting audio… keep this page open.';
-        const bitrate = $('mp3Quality').value;\n        await engine.exec(['-i', inputName, '-vn', '-codec:a', 'libmp3lame', '-b:a', bitrate + 'k', 'output.mp3']);
+        const bitrate = $('mp3Quality').value;
+        await engine.exec(['-i', inputName, '-vn', '-codec:a', 'libmp3lame', '-b:a', bitrate + 'k', 'output.mp3']);
         const data = await engine.readFile('output.mp3');
         const blob = new Blob([data], { type: 'audio/mpeg' });
         if (mp3Url) URL.revokeObjectURL(mp3Url);
