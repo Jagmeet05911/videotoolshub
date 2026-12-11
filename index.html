@@ -182,7 +182,7 @@ let linkedBlob = null, linkedName = 'video.mp4';
       if (!['https:', 'http:'].includes(url.protocol)) { wrap.hidden = true; return; }
       wrap.hidden = false;
       const host = url.hostname.toLowerCase();
-      if (/(^|\\.)facebook\\.com$|(^|\\.)fb\\.watch$/.test(host)) {
+      if (/(^|\.)facebook\.com$|(^|\.)fb\.watch$/.test(host)) {
         const iframe = document.createElement('iframe');
         iframe.src = 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(url.href) + '&show_text=false';
         iframe.title = 'Facebook video preview';
@@ -191,8 +191,8 @@ let linkedBlob = null, linkedName = 'video.mp4';
         iframe.allowFullscreen = true;
         frame.appendChild(iframe);
         hint.textContent = 'Facebook preview works only when the video is public and embedding is enabled.';
-      } else if (/(^|\\.)instagram\\.com$/.test(host)) {
-        const path = url.pathname.match(/^\\/(?:p|reel|tv)\\/([^/]+)/);
+      } else if (/(^|\.)instagram\.com$/.test(host)) {
+        const path = url.pathname.match(/^\/(?:p|reel|tv)\/([^/]+)/);
         if (path) {
           const iframe = document.createElement('iframe');
           iframe.src = 'https://www.instagram.com/' + (url.pathname.split('/')[1]) + '/' + path[1] + '/embed';
