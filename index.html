@@ -126,9 +126,26 @@
     const frame = document.getElementById('previewFrame');
     const hint = document.getElementById('previewHint');
 
+    const choices = document.getElementById('downloadChoices');
+    const highButton = document.getElementById('highQualityBtn');
+    const normalButton = document.getElementById('normalQualityBtn');
+    const status = document.getElementById('downloadStatus');
+
+    function classifyUrl(url) {
+      const host = url.hostname.toLowerCase().replace(/^www\\./, '');
+      if (host === 'facebook.com' || host.endsWith('.facebook.com') || host === 'fb.watch' || host.endsWith('.fb.watch')) return 'facebook';
+      if (host === 'instagram.com' || host.endsWith('.instagram.com')) return 'instagram';
+      if (/\\.(mp4|webm|ogg|ogv|mov)$/i.test(url.pathname)) return 'direct';
+      return 'unsupported';
+    }
+
     function updateLinkPreview() {
       const raw = input.value.trim();
       frame.replaceChildren();
+      status.textContent = '';
+      choices.style.display = 'none';
+      frame.style.minHeight = '0';
+      frame.style.aspectRatio = '16 / 9';
       if (!raw) { preview.hidden = true; return; }
 
       let url;
@@ -136,71 +153,93 @@
       if (!['https:', 'http:'].includes(url.protocol)) { preview.hidden = true; return; }
 
       preview.hidden = false;
-      const host = url.hostname.toLowerCase();
+      const type = classifyUrl(url);
 
-      if (/(^|\.)facebook\.com$|(^|\.)fb\.watch$/.test(host)) {
+      if (type === 'facebook') {
         const iframe = document.createElement('iframe');
         iframe.src = 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(url.href) + '&show_text=false';
         iframe.title = 'Facebook video preview';
-        iframe.style.cssText = 'width:100%;height:100%;border:0';
+        iframe.style.cssText = 'width:100%;height:100%;min-height:300px;border:0';
         iframe.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
         iframe.allowFullscreen = true;
         frame.appendChild(iframe);
-        hint.textContent = 'Facebook preview works only for public videos with embedding enabled.';
-      } else if (/(^|\.)instagram\.com$/.test(host)) {
-        const match = url.pathname.match(/^\/(?:p|reel|tv)\/([^/]+)/);
+        frame.style.minHeight = '300px';
+        hint.textContent = 'Facebook preview only works for public videos that allow embedding. Facebook links cannot be downloaded by this static site.';
+        status.textContent = 'Facebook download needs an authorized Meta integration; the download buttons are disabled rather than pretending to work.';
+      } else if (type === 'instagram') {
+        const match = url.pathname.match(/^\\/(?:p|reel|tv)\\/([^/]+)/);
         if (!match) {
-          frame.textContent = 'Paste a public Instagram post or Reel link.';
-          hint.textContent = 'Some Instagram links do not support embedding.';
+          frame.textContent = 'Paste a public Instagram post or Reel URL.';
+          hint.textContent = 'Use a full instagram.com/p/… or /reel/… link.';
+          status.textContent = 'This does not look like a supported Instagram post or Reel URL.';
           return;
         }
         const iframe = document.createElement('iframe');
         iframe.src = 'https://www.instagram.com/' + url.pathname.split('/')[1] + '/' + match[1] + '/embed';
         iframe.title = 'Instagram video preview';
-        iframe.style.cssText = 'width:100%;height:100%;border:0;background:#fff';
+        iframe.style.cssText = 'width:100%;height:540px;border:0;background:#fff';
         iframe.allowFullscreen = true;
         frame.appendChild(iframe);
-        hint.textContent = 'Instagram preview works only when the post is public and embeddable.';
-      } else {
+        frame.style.aspectRatio = 'auto';
+        frame.style.minHeight = '540px';
+        hint.textContent = 'Instagram preview only works for public posts that allow embedding. Instagram links cannot be downloaded by this static site.';
+        status.textContent = 'Instagram download needs an authorized Meta integration; the download buttons are disabled rather than pretending to work.';
+      } else if (type === 'direct') {
         const video = document.createElement('video');
         video.controls = true;
         video.playsInline = true;
+        video.preload = 'metadata';
         video.src = url.href;
         video.style.cssText = 'width:100%;height:100%;object-fit:contain';
+        video.onerror = () => { hint.textContent = 'The video host blocked playback or the link is not a direct video file.'; };
         frame.appendChild(video);
-        hint.textContent = 'Direct MP4/WebM links can preview here if the host allows playback.';
+        choices.style.display = 'block';
+        highButton.textContent = 'Download video';
+        normalButton.style.display = 'none';
+        hint.textContent = 'Direct video file detected. Preview and download work if the host permits cross-origin access.';
+        status.textContent = 'This URL contains one video file, so it has one available quality—not separate High and Normal versions.';
+      } else {
+        frame.textContent = 'This is a webpage link, not a direct video file.';
+        hint.textContent = 'Paste a direct .mp4, .webm, .ogg or .mov video URL, or a public embeddable Facebook/Instagram post.';
+        status.textContent = 'No downloadable video file was found at this URL.';
       }
     }
 
-
-    function explainDownloadLimit(quality) {
+    async function downloadDirectVideo() {
       const raw = input.value.trim();
-      const status = document.getElementById('downloadStatus');
-      if (!raw) { status.textContent = 'Please paste a video link first.'; return; }
       let url;
-      try { url = new URL(raw); } catch { status.textContent = 'Please paste a valid video link.'; return; }
-      const host = url.hostname.toLowerCase();
-      const social = /(^|\.)facebook\.com$|(^|\.)fb\.watch$|(^|\.)instagram\.com$/.test(host);
-      if (social) {
-        status.textContent = 'Facebook/Instagram preview does not provide the video file. An authorized download service is needed for this link.';
+      try { url = new URL(raw); } catch { status.textContent = 'Paste a valid video URL first.'; return; }
+      if (classifyUrl(url) !== 'direct') {
+        status.textContent = 'Only direct video-file URLs can be downloaded here. Facebook/Instagram require an authorized Meta integration.';
         return;
       }
-      if (/\.(mp4|webm)(?:$|\\?)/i.test(url.href)) {
+
+      // Open a tab synchronously so the browser does not block the fallback after fetch.
+      const fallbackTab = window.open('about:blank', '_blank');
+      status.textContent = 'Preparing your video download…';
+      try {
+        const response = await fetch(url.href, { mode: 'cors' });
+        if (!response.ok) throw new Error('The video host returned ' + response.status);
+        const blob = await response.blob();
+        if (!blob.type.startsWith('video/')) throw new Error('The URL did not return a video file.');
+        const objectUrl = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = url.href;
-        a.download = 'video-' + quality + (url.pathname.toLowerCase().endsWith('.webm') ? '.webm' : '.mp4');
-        a.rel = 'noopener';
+        a.href = objectUrl;
+        a.download = url.pathname.split('/').pop() || 'video';
         document.body.appendChild(a);
         a.click();
         a.remove();
-        status.textContent = 'Download requested. The source may open the video instead if it does not allow direct downloads.';
-        return;
+        setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+        if (fallbackTab) fallbackTab.close();
+        status.textContent = 'Download started.';
+      } catch (error) {
+        if (fallbackTab) fallbackTab.location.href = url.href;
+        status.textContent = 'The host blocked browser download access. The video was opened in a new tab instead; use the player menu to save it if the host allows.';
       }
-      status.textContent = 'This link is not a direct video file. Separate High and Normal quality files must be provided by the source or an authorized service.';
     }
 
-    document.getElementById('highQualityBtn').addEventListener('click', () => explainDownloadLimit('high'));
-    document.getElementById('normalQualityBtn').addEventListener('click', () => explainDownloadLimit('normal'));
+    highButton.addEventListener('click', downloadDirectVideo);
+    normalButton.addEventListener('click', downloadDirectVideo);
     input.addEventListener('input', updateLinkPreview);
     input.addEventListener('paste', () => setTimeout(updateLinkPreview, 0));
   </script>
