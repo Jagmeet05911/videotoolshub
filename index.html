@@ -20,7 +20,7 @@
     gtag('js', new Date());
     gtag('config', 'G-DVBDPDY4QD');
   </script>
-  <title>VideoTools Hub — Video & MP3 Tools</title>
+  <title>Facebook & Instagram Video Tools | VideoTools Hub</title>
   <style>
     :root{color-scheme:dark;--bg:#eaf3ff;--panel:#ffffff;--line:#bfd7f2;--text:#12345a;--muted:#526f91;--accent:#0866d9;--accent2:#0756b5}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#cfe5ff 0,#eaf3ff 380px);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -42,8 +42,8 @@
   <div class="wrap">
     <nav class="top"><div class="brand">VideoTools <span>Hub</span></div><div class="mainmenu"><a href="#link-tool">Downloader</a><a href="#how-to">How to use</a><a href="#faq">FAQ</a></div><div class="tag">FREE VIDEO TOOLS</div></nav>
     <header>
-      <h1>Online Video<br><em>Downloader</em></h1>
-      <p class="lead">Paste a direct video-file link to check and save a video you own or have permission to download.</p>
+      <h1>Facebook & Instagram<br><em>Video Tools</em></h1>
+      <p class="lead">Save your own Facebook and Instagram videos using Meta’s export tools, then preview, convert or save them here.</p>
     </header>
     <main>
       <nav class="choices" aria-label="Choose a tool">
@@ -53,9 +53,16 @@
       </nav>
 
 
+      <section class="panel" id="social-tools" aria-labelledby="social-title">
+        <h2 id="social-title">📱 Facebook & Instagram videos</h2>
+        <p class="small" style="margin-bottom:12px">For videos from your own Facebook or Instagram account, request an export from Meta Accounts Center. When the files are ready, choose them in Video Preview & Save below.</p>
+        <a class="btn" href="https://accountscenter.facebook.com/info_and_permissions" target="_blank" rel="noopener noreferrer">Open Meta Accounts Center</a>
+        <div class="notice" style="margin-top:14px">In Accounts Center, open <b>Your information and permissions</b> → <b>Download your information</b>. Select the Facebook or Instagram profile and request the export. This does not download someone else’s post by URL.</div>
+      </section>
+
       <section class="panel" id="link-tool" aria-labelledby="link-title">
         <h2 id="link-title">🔗 Paste a video link & download</h2>
-        <p class="small" style="margin-bottom:12px">Paste a direct MP4/WebM video-file link that you own or are allowed to download. Social-media post links need the platform's official download/export route.</p>
+        <p class="small" style="margin-bottom:12px">Paste a direct MP4/WebM file link that you own or are allowed to download. Facebook and Instagram post-page links are handled through Meta’s official export option above.</p>
         <input id="mediaUrl" type="url" placeholder="Paste direct video link here (https://…/video.mp4)" aria-label="Video file URL" style="width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#edf5ff;color:var(--text)">
         <label for="linkVideoQuality" class="small">Video quality</label>
         <select id="linkVideoQuality" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;background:#f8fbff;color:var(--text);border:1px solid var(--line)">
@@ -110,17 +117,17 @@
 
       <section class="panel" id="how-to">
         <h2>How to use VideoTools Hub</h2>
-        <ol><li>Paste a direct MP4 or WebM video-file link in the downloader.</li><li>Tap Check link and wait for the video to load.</li><li>Choose a supported quality and prepare your download.</li></ol>
-        <p class="small">Social-media post URLs are not direct media-file links. Use the platform’s official download or export option for your own content.</p>
+        <ol><li>For your own Facebook or Instagram videos, request a copy in Meta Accounts Center.</li><li>When the export is ready, save the video file to your phone.</li><li>Choose that file in Video Preview & Save to preview or save a copy.</li></ol>
+        <p class="small">Direct MP4/WebM links can also be checked in the link tool. Social-media post URLs are not direct media-file links.</p>
       </section>
       <section class="panel" id="faq">
         <h2>Frequently Asked Questions</h2>
-        <h3>Why is my social-media link not working?</h3><p class="small">This browser tool accepts direct media-file URLs, not Facebook, Instagram or YouTube webpage links.</p>
+        <h3>Can I paste a Facebook or Instagram post link?</h3><p class="small">Not yet. Use Meta Accounts Center to export videos from your own account, then open the downloaded video file here.</p>
         <h3>Are my files uploaded?</h3><p class="small">Files selected from your device are processed in your browser by these tools.</p>
       </section>
       <section class="panel">
         <h2>Respect creators and privacy</h2>
-        <div class="notice">Use these tools only for videos and audio you own or have permission to download, copy or convert. This site does not download or fetch videos from YouTube, Instagram or Facebook.</div>
+        <div class="notice">Use these tools only for videos and audio you own or have permission to download, copy or convert. Facebook and Instagram post URLs are not fetched by this site; use Meta’s official export option for your own account content.</div>
         <p class="small" style="margin-top:13px">Your chosen media is processed in your browser and is not sent to our server by these tools. The MP3 conversion engine is loaded from a public CDN when you start converting.</p>
       </section>
     </main>
@@ -184,7 +191,7 @@ $('audioVideoFile').addEventListener('change', () => {
       const host = url.hostname.toLowerCase();
       if (/(^|\\.)youtube\\.com$|(^|\\.)youtu\\.be$|(^|\\.)instagram\\.com$|(^|\\.)facebook\\.com$|(^|\\.)fb\\.watch$/.test(host)) {
         $('processLinkBtn').hidden = true;
-        $('linkStatus').textContent = 'This is a social-media page link. This browser tool cannot extract downloads from platform pages. For your own content, use the platform’s official download/export option, then open the saved file in VideoTools Hub.';
+        $('linkStatus').textContent = 'Facebook and Instagram post links cannot be fetched directly here. For videos from your own account, use the Meta Accounts Center export option above, then open the saved video file here.';
         return;
       }
       $('loadLinkBtn').disabled = true;
